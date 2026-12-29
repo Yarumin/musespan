@@ -7551,7 +7551,9 @@ class Bridge:
             "consecutive replies unless the sender does. A contextual "
             "detail is one anchor, not a recurring topic/question: once mentioned "
             "or answered, move on unless sender reopens it; create the "
-            "next beat from their latest thread and vary the angle."),
+            "next beat from their latest thread and vary the angle. "
+            "Match affection level exactly; never introduce or escalate "
+            "endearments beyond the sender's own."),
         "intimate": (
             "MODE intimate: partner, not observer. Match sender "
             "intensity; judge explicitness; choose one move—reciprocal desire, teasing "
