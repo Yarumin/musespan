@@ -14,8 +14,6 @@ Use your Muse personal agent from Telegram — in your own DM, approved
 groups, and selected chats — while you decide who can reach it and what
 needs your approval before it is sent.
 
-![Synthetic demo: a Telegram task, progress checklist, and owner controls](docs/assets/demo.svg)
-
 **Try it:** download the [latest release](https://github.com/Yarumin/muse-telegram-bridge/releases),
 give the ZIP to your Muse, and use the [one-prompt setup](#one-prompt-setup).
 It starts closed: no owner, groups, or selected chats are enabled until you
