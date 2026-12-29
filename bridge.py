@@ -8002,8 +8002,10 @@ class Bridge:
         if previous_mode not in emotional and mode not in emotional:
             return ""
         return (
-            " REGISTER TRANSITION: acknowledge the abrupt emotion/register "
-            "shift briefly in this reply, answer in the new register, and "
+            " REGISTER TRANSITION: shift depth follows clarity—ambiguous "
+            "signals only soften the current register, clear signals "
+            "change it fully with no lingering suspicion. Acknowledge "
+            "the shift briefly, answer in the new register, and "
             "carry none of the prior emotion into the next turn. Never stay "
             "stuck in prior distrust, hostility, warmth, or mood, and never "
             "ask for proof, compensation, or a seriousness test that the "
