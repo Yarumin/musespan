@@ -40,8 +40,7 @@ approve them.
 - Bounded local context and media, with retention cleanup.
 - Anti-spam and outgoing anti-loop limits bound abnormal non-owner floods;
   the exact owner is exempt from anti-spam.
-- Keeps the bot token in Muse's secure credential flow, never in the
-  repository, ordinary files, or chat.
+- Keeps credentials in Muse's secure flow.
 
 ## Safety defaults
 
@@ -146,10 +145,9 @@ documented in [`SECURITY.md`](SECURITY.md) and
 
 ## Support
 
-Use GitHub Issues for reproducible bugs and feature requests. Remove tokens,
-chat IDs, private messages, config, and state files from reports. For a
-security issue, follow [`SECURITY.md`](SECURITY.md) instead of opening a
-public issue with sensitive details.
+Use GitHub Issues for reproducible bugs and feature requests, without
+private or sensitive data. For a security issue, follow
+[`SECURITY.md`](SECURITY.md).
 
 ## Development
 

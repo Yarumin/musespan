@@ -34,9 +34,8 @@ invokes the private Space `beginSetup` and shows its card/link there.
 A private Space has no public URL: set `account_setup_space_url` only
 if a real https URL exists and you want a 🔐 button in the owner DM
 (without it, the DM carries the short code and says to open the Space
-from the Muse chat). Never publish/share the Space to obtain a URL.
-Secret entry happens only in that private Space (browser-encrypted to
-the broker), never in Telegram. The agent must not present shell/pip
+from the Muse chat). Never publish/share the Space to obtain a URL. Sign-in details
+are entered only in that private Space, never in Telegram. The agent must not present shell/pip
 commands or an owner-ID placeholder as the normal setup route.
 
 Manual operator recovery only (not the normal owner setup route):

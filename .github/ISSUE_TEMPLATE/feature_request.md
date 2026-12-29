@@ -17,5 +17,4 @@ Describe the smallest useful behavior. Note the affected surface
 ## Privacy, latency, and token impact
 
 Explain any effect on access tiers, private data, reply speed, idle wake-ups,
-or token use. Do not include tokens, chat IDs, private messages, config, or
-state files.
+or token use. Keep private or sensitive data out of the request.

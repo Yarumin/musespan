@@ -3,4 +3,4 @@
 ## Latency/token impact
 ## Tests
 - [ ] `python3 run_tests.py`
-- [ ] No real identifiers, private examples, tokens, config, state, or media
+- [ ] No private or sensitive data

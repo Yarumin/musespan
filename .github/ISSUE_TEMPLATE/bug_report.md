@@ -6,4 +6,4 @@ about: Report a reproducible problem without private data
 ## Expected behavior
 ## Version and environment
 ## Redacted logs
-Do not include tokens, chat IDs, private messages, config, or state files.
+Keep private or sensitive data out of the report.

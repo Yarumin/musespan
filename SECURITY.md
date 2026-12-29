@@ -1,12 +1,10 @@
 # Security
 
-Never commit or share `config.json`, `state/`, `media/`, logs, bot tokens,
-chat IDs, or conversation context. Connect the bot token only through
-Muse's secure connector flow.
+Keep private runtime data and credentials out of commits and public
+reports. Connect the bot only through Muse's secure connector flow.
 
 Report vulnerabilities privately to the repository owner, using GitHub
-private vulnerability reporting if available. Do not open a public issue
-containing tokens, private chats, or personal identifiers.
+private vulnerability reporting if available.
 
 Operators must review group privacy, Business connection rights, selected
 chat delivery, retention, and admin access before enabling automatic
