@@ -208,7 +208,17 @@ class AccountBridgeTests(unittest.TestCase):
             self.assertEqual(
                 compact["next_action"],
                 "ask_owner_confirmation_in_muse_chat")
-            sends = [p for m, p in bridge.api.calls if m == "sendMessage"]
+            # The ready message is sent by the background prepare
+            # thread after the state flips to secure_entry; wait for
+            # it instead of racing it (flaky on slower CI runners).
+            sends = []
+            for _ in range(500):
+                sends = [p for m, p in bridge.api.calls
+                         if m == "sendMessage"]
+                if any("در چت Muse تأیید کن" in p["text"]
+                       and "کد کوتاه" in p["text"] for p in sends):
+                    break
+                time.sleep(0.01)
             self.assertTrue(any("در چت Muse تأیید کن" in p["text"] and "کد کوتاه" in p["text"]
                                 for p in sends))
             ready = [p for p in sends
