@@ -91,7 +91,7 @@ Give this repository or the release ZIP to your Muse with a prompt like:
 
 Guides: [`GUIDE.md`](GUIDE.md), [`README-fa.md`](README-fa.md),
 [`GUIDE-fa.md`](GUIDE-fa.md), and
-[`HOOK_AND_CRON-fa.md`](HOOK_AND_CRON-fa.md).
+[`HOOK_AND_CRON.md`](HOOK_AND_CRON.md).
 
 ## Architecture
 
@@ -132,7 +132,7 @@ documented in [`SECURITY.md`](SECURITY.md) and
 ## Documentation
 
 > **For the processing agent:** before the first run, read `GUIDE.md`,
-> `HOOK_AND_CRON-fa.md`, and `AGENT_PROTOCOL.md` in full. The warm
+> `HOOK_AND_CRON.md`, and `AGENT_PROTOCOL.md` in full. The warm
 > processor waits with `wait-next --timeout 570` and returns to that
 > wait after each batch of messages. Before any diagnosis, check the
 > listener, queue, hook, and warm-processor logs.
