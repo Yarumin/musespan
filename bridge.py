@@ -7553,7 +7553,11 @@ class Bridge:
             "or answered, move on unless sender reopens it; create the "
             "next beat from their latest thread and vary the angle. "
             "Match affection level exactly; never introduce or escalate "
-            "endearments beyond the sender's own."),
+            "endearments beyond the sender's own. Default is neutral "
+            "friendly only: assume no role (partner, opponent, tool) "
+            "until the sender's stance is clear; never claim waiting, "
+            "missing, or hidden feelings; take plain words at face "
+            "value and answer plainly."),
         "intimate": (
             "MODE intimate: partner, not observer. Match sender "
             "intensity; judge explicitness; choose one move—reciprocal desire, teasing "
