@@ -75,8 +75,8 @@ class UiLanguageUxTests(unittest.TestCase):
 
     def test_repo_link_is_footer_only_in_panel_and_help_home(self):
         link = f'<a href="{REPOSITORY_URL}">'
-        for lang, label in (("fa", "کد منبع در GitHub"),
-                            ("en", "Source code on GitHub")):
+        for lang, label in (("fa", "MuseSpan در GitHub"),
+                            ("en", "MuseSpan on GitHub")):
             self.bridge.update_config(
                 lambda c, lang=lang: c.__setitem__("ui_language", lang))
             for text in (self.bridge.status_text(),
