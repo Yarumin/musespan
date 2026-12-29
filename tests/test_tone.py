@@ -74,3 +74,12 @@ class ToneTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LoneHeartRegressionTests(unittest.TestCase):
+    def test_lone_hearts_are_not_intimate(self):
+        for text in ("❤️", "❤️❤️", "دمتم گرم"):
+            self.assertFalse(Bridge._is_intimate_text(text), text)
+
+    def test_clear_affection_stays_intimate(self):
+        self.assertTrue(Bridge._is_intimate_text("عاشقتم"))

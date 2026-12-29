@@ -7551,7 +7551,11 @@ class Bridge:
             "consecutive replies unless the sender does. A contextual "
             "detail is one anchor, not a recurring topic/question: once mentioned "
             "or answered, move on unless sender reopens it; create the "
-            "next beat from their latest thread and vary the angle."),
+            "next beat from their latest thread and vary the angle. "
+            "Thanks/closing courtesies end naturally: reaction or brief "
+            "reply, no forced continuation; do not introduce hearts or "
+            "endearments the sender did not use. A lone heart is mild "
+            "affection: match it briefly, never escalate to flirting."),
         "intimate": (
             "MODE intimate: partner, not observer. Match sender "
             "intensity; judge explicitness; choose one move—reciprocal desire, teasing "
@@ -7728,7 +7732,7 @@ class Bridge:
             "دوستت دارم", "دوست دارم", "عاشقتم", "عشقم", "عشق من",
             "عزیزم", "عسلم", "قربونت", "دلم برات تنگ", "دوسم داری",
             "love you", "miss you")) or any(
-                marker in raw for marker in ("❤️", "🥰", "😘", "😍"))
+                marker in raw for marker in ("🥰", "😘", "😍"))
 
     @classmethod
     def _is_intimate_continuation(
