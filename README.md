@@ -63,9 +63,8 @@ responsible for consent, disclosure, Telegram rules, and local law.
 Give this repository or the release ZIP to your Muse with a prompt like:
 
 > Install MuseSpan (the Muse Telegram bridge) in `~/workspace/telegram-bridge/`.
-> Before doing anything, read `README.md`, `INSTALL.md`, `GUIDE.md`,
-> `HOOK_AND_CRON.md`, and `AGENT_PROTOCOL.md` in full; do not handle any
-> record or create any hook before reading them. Register the Telegram bot token only through Muse's
+> Read `README.md`, `INSTALL.md`, `AGENT_PROTOCOL.md`, and the Persian
+> guides if useful. Register the Telegram bot token only through Muse's
 > secure custom-connector flow; never ask me to paste it in chat or write
 > it to a file. Run `python3 run_tests.py`, verify access with
 > `python3 -m bridge get-me`, and start in setup mode. When I message the
