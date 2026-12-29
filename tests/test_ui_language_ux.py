@@ -80,7 +80,7 @@ class UiLanguageUxTests(unittest.TestCase):
             self.bridge.update_config(
                 lambda c, lang=lang: c.__setitem__("ui_language", lang))
             panel = self.bridge.status_text()
-            self.assertTrue(panel.startswith("✨ <b>NodBird</b>\n"))
+            self.assertTrue(panel.startswith("˗ˏˋ 🕶️🪽 <b>𝙽𝚘𝚍𝙱𝚒𝚛𝚍</b> ˎˊ˗\n"))
             self.assertIn("<blockquote>", panel)
             self.assertIn("</blockquote>", panel)
             for text in (self.bridge.status_text(),

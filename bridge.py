@@ -5913,7 +5913,7 @@ class Bridge:
             overrides = (f"\n🎛 {num(s['business_chat_overrides'])} with separate settings."
                          if s.get("business_chat_overrides") else "")
             return (
-                "✨ <b>NodBird</b>\n"
+                "˗ˏˋ 🕶️🪽 <b>𝙽𝚘𝚍𝙱𝚒𝚛𝚍</b> ˎˊ˗\n╰┈➤ 𝙴𝚗𝚓𝚘𝚢 𝚢𝚘𝚞𝚛 𝙼𝚞𝚜𝚎\n"
                 "━━━━━━━━━━━━━━\n"
                 f"{headline}{queue}{drafts}\n\n"
                 "<blockquote>"
@@ -5960,7 +5960,7 @@ class Bridge:
         overrides = (f"\n🎛 {num(s['business_chat_overrides'])} چت با تنظیم جداگانه."
                      if s.get("business_chat_overrides") else "")
         return (
-            "✨ <b>NodBird</b>\n"
+            "˗ˏˋ 🕶️🪽 <b>𝙽𝚘𝚍𝙱𝚒𝚛𝚍</b> ˎˊ˗\n╰┈➤ 𝙴𝚗𝚓𝚘𝚢 𝚢𝚘𝚞𝚛 𝙼𝚞𝚜𝚎\n"
             "━━━━━━━━━━━━━━\n"
             f"{headline}{queue}{drafts}\n\n"
             "<blockquote>"
