@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#0f172a"/>
+<rect x="70" y="60" width="480" height="555" rx="28" fill="#17212b"/>
+<text x="105" y="115" font-family="Arial" font-size="30" fill="#fff" font-weight="700">Muse on Telegram</text>
+<rect x="105" y="150" width="340" height="72" rx="18" fill="#2b5278"/><text x="130" y="195" font-family="Arial" font-size="24" fill="#fff">Summarize today's group chat</text>
+<rect x="180" y="245" width="335" height="110" rx="18" fill="#182533"/><text x="205" y="290" font-family="Arial" font-size="23" fill="#e5e7eb">Done — 3 decisions,</text><text x="205" y="325" font-family="Arial" font-size="23" fill="#e5e7eb">2 open questions.</text>
+<rect x="105" y="385" width="410" height="150" rx="18" fill="#182533"/><text x="130" y="430" font-family="Arial" font-size="24" fill="#fff">Research task</text><text x="130" y="470" font-family="Arial" font-size="22" fill="#86efac">✓ Sources checked</text><text x="130" y="505" font-family="Arial" font-size="22" fill="#fde68a">◐ Writing summary</text>
+<rect x="620" y="60" width="510" height="555" rx="28" fill="#fff"/>
+<text x="665" y="120" font-family="Arial" font-size="32" fill="#111827" font-weight="700">You stay in control</text>
+<g font-family="Arial" font-size="25" fill="#374151">
+<text x="665" y="190">✓ Owner-approved groups</text><text x="665" y="250">✓ Drafts before sending</text><text x="665" y="310">✓ File approvals</text><text x="665" y="370">✓ English / پارسی UI</text><text x="665" y="430">✓ Token stays in secure flow</text></g>
+<rect x="665" y="485" width="420" height="70" rx="16" fill="#229ed9"/><text x="735" y="530" font-family="Arial" font-size="26" fill="#fff" font-weight="700">Start in setup mode</text>
+</svg>

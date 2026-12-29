@@ -12,20 +12,20 @@
 [![Release 1.0.0](https://img.shields.io/badge/release-1.0.0-brightgreen.svg)](https://github.com/Yarumin/muse-telegram-bridge/releases)
 [![Core: standard library only](https://img.shields.io/badge/core-stdlib%20only-lightgrey.svg)](pyproject.toml)
 
-نسخه 1.0.0 — پل خودمیزبان Telegram Bot API برای عامل شخصی Muse.
+عامل شخصی Muse را از تلگرام استفاده کنید؛ در پی‌وی خودتان، گروه‌های
+تأییدشده و چت‌های منتخب، در حالی که خودتان تعیین می‌کنید چه کسی به آن
+دسترسی داشته باشد و چه چیزی پیش از ارسال نیازمند تأیید شما باشد.
 
-منبع اصلی: [Yarumin](https://github.com/Yarumin). لایسنس Apache-2.0 است؛
-[`LICENSE`](LICENSE) و [`NOTICE`](NOTICE) را ببینید.
+![نمایش مصنوعی: تسک تلگرام، چک‌لیست پیشرفت و کنترل‌های مالک](docs/assets/demo.svg)
 
-**از اینجا شروع کنید:** [آخرین نسخه](https://github.com/Yarumin/muse-telegram-bridge/releases) ·
-[راه‌اندازی با یک متن آماده](#راه‌اندازی-با-یک-متن-آماده) ·
-[شروع دستی](#شروع-دستی) · [مدل امنیتی](SECURITY.md) ·
-[راهنمای کامل](GUIDE-fa.md)
+**امتحانش کنید:** [آخرین نسخه](https://github.com/Yarumin/muse-telegram-bridge/releases)
+را بگیرید، ZIP را به Muse بدهید و از
+[راه‌اندازی با یک متن آماده](#راه‌اندازی-با-یک-متن-آماده) استفاده کنید.
+شروع آن بسته است: مالک، گروه و چت منتخب تا تأیید شما فعال نمی‌شوند.
 
 > پروژه‌ای اجتماعی و غیررسمی است و وابستگی رسمی به Meta، Muse یا
-> Telegram ندارد. برای اجرا به محیط Muse با اتصال سفارشی تلگرام و مسیر
-> امن نگهداری اعتبارنامه نیاز دارد. پل برای محیط‌های Unix طراحی شده و
-> فقط از کتابخانه استاندارد Python 3.10+ استفاده می‌کند.
+> Telegram ندارد. به محیط Muse با اتصال سفارشی تلگرام و مسیر امن
+> نگهداری اعتبارنامه نیاز دارد.
 
 ## چه کاری انجام می‌دهد؟
 

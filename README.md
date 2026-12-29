@@ -10,22 +10,20 @@
 [![Release 1.0.0](https://img.shields.io/badge/release-1.0.0-brightgreen.svg)](https://github.com/Yarumin/muse-telegram-bridge/releases)
 [![Core: standard library only](https://img.shields.io/badge/core-stdlib%20only-lightgrey.svg)](pyproject.toml)
 
-Version 1.0.0 — bring your Muse personal agent into Telegram with
-owner-approved DMs, groups, selected chats, drafts, media, and approvals.
+Use your Muse personal agent from Telegram — in your own DM, approved
+groups, and selected chats — while you decide who can reach it and what
+needs your approval before it is sent.
 
-Original source: [Yarumin](https://github.com/Yarumin). Licensed under
-Apache-2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+![Synthetic demo: a Telegram task, progress checklist, and owner controls](docs/assets/demo.svg)
 
-**Start here:** [latest release](https://github.com/Yarumin/muse-telegram-bridge/releases) ·
-[one-prompt setup](#one-prompt-setup) · [manual quick start](#manual-quick-start) ·
-[security model](SECURITY.md) · [documentation](#documentation)
+**Try it:** download the [latest release](https://github.com/Yarumin/muse-telegram-bridge/releases),
+give the ZIP to your Muse, and use the [one-prompt setup](#one-prompt-setup).
+It starts closed: no owner, groups, or selected chats are enabled until you
+approve them.
 
-> Unofficial community project. It is not affiliated with Meta, Muse, or
-> Telegram. It requires a Muse environment with the custom Telegram
-> connector and secure credential flow. The bridge is Unix-oriented and
-> core bridge uses Python 3.10+ standard library only; the optional
-> stored account installs Telethon/cryptography/python-socks in a
-> private venv.
+> Unofficial community project, not affiliated with Meta, Muse, or Telegram.
+> It needs a Muse environment with the custom Telegram connector and secure
+> credential flow.
 
 ## What it does
 
@@ -34,17 +32,12 @@ Apache-2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 - Keeps chat-scoped owner directives scoped to that chat and tier.
 - Supports group modes, selected-chat behaviour/delivery settings, drafts,
   media, reactions, file-approval buttons, and destination actions.
-- Event-driven hook wake-up, with optional warm processing chat and
-  health-check recovery.
 - Multi-step tasks get one edited progress checklist. Ordinary chat and small instant requests get a direct reply with a typing indicator only.
 - Includes `python3 -m bridge doctor` for local health checks.
 - Deterministic UI is in Persian or English. On first owner `/start`,
   choose پارسی or English; Telegram `language_code` is not inferred.
   Change later in Settings or with `/language fa|en`.
-- Stores bounded local context and media with retention cleanup
-  (fresh-install retention: 90 days).
-- Pending approvals stay in `/confirmations` until the owner decides or
-  the state changes.
+- Bounded local context and media, with retention cleanup.
 - Anti-spam and outgoing anti-loop limits bound abnormal non-owner floods;
   the exact owner is exempt from anti-spam.
 - Keeps the bot token in Muse's secure credential flow, never in the
