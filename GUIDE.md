@@ -1,6 +1,12 @@
 # MuseSpan — English guide
 
-Version 1.0.1. Installation is in [`INSTALL.md`](INSTALL.md). The fuller
+Version 1.0.1.
+
+> **For the processing agent:** before the first run, read `GUIDE.md`,
+> `HOOK_AND_CRON.md`, and `AGENT_PROTOCOL.md` in full. The warm
+> processor waits with `wait-next --timeout 570` and returns to that
+> wait after each batch of messages. Before any diagnosis, check the
+> listener, queue, hook, and warm-processor logs. Installation is in [`INSTALL.md`](INSTALL.md). The fuller
 Persian guide is [`GUIDE-fa.md`](GUIDE-fa.md); hook/cron details are in
 [`HOOK_AND_CRON.md`](HOOK_AND_CRON.md).
 

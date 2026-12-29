@@ -18,7 +18,7 @@ Telegram bot.
 6. Message the bot. In the Muse app, confirm the recorded name and exact
    numeric Telegram ID, then register the owner.
 7. Configure the processing chat, hook, and health check from
-   [`HOOK_AND_CRON-fa.md`](HOOK_AND_CRON-fa.md). Recovery must never reverse
+   [`HOOK_AND_CRON.md`](HOOK_AND_CRON.md). Recovery must never reverse
    a deliberate off.
 8. Enable only the groups and selected chats you intend to use.
 

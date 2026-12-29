@@ -7823,6 +7823,8 @@ class Bridge:
         tier = record.get("tier")
         if record.get("owner_trigger") or tier in ("owner_private", "admin_private"):
             stripped = text.strip()
+            if record.get("mode") in ("intimate", "hostile", "emotional"):
+                return "reply:direct"
             if len(stripped) <= 12 and "?" not in stripped and "؟" not in stripped:
                 return "react_or_reply:short"
             return "reply:direct"
