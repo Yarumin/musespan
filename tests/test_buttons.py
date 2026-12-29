@@ -722,6 +722,7 @@ class OwnerTargetActionTests(unittest.TestCase):
             "id": -1009, "type": "channel", "title": "کانال من",
             "username": "mychan"}
         target_file = Path.home() / "workspace" / "target-test.txt"
+        target_file.parent.mkdir(parents=True, exist_ok=True)
         target_file.write_text("hello", encoding="utf-8")
         try:
             out = self.bridge.action_record(

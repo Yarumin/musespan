@@ -109,6 +109,7 @@ class OwnerNoticeMedia(unittest.TestCase):
    def __init__(self):super().__init__();self.multi=[];self.groups=[]
    def call_multipart(self,m,f,field,path):self.multi.append((m,f,field,path));return {'message_id':42}
    def call_multipart_files(self,m,f,uploads):self.groups.append((m,f,uploads));return [{'message_id':43},{'message_id':44},{'message_id':45}]
+  (Path.home()/'workspace').mkdir(parents=True,exist_ok=True)
   with tempfile.TemporaryDirectory(dir=Path.home()/'workspace') as tmp:
    api=Rec();b=Bridge(Path(tmp),api=api);b.set_owner(111,notify=False)
    photos=[]

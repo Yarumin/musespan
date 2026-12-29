@@ -395,6 +395,7 @@ class DestinationTests(unittest.TestCase):
         self.add_group(-1001, "گروه الف")
         self.add_channel()
         target_file = Path.home() / "workspace" / ".dest-test.txt"
+        target_file.parent.mkdir(parents=True, exist_ok=True)
         target_file.write_text("hello", encoding="utf-8")
         try:
             record_id = self.owner_record("فایل رو بفرست")

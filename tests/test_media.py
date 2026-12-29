@@ -185,6 +185,7 @@ class MediaFinalTests(unittest.TestCase):
         files = []
         for name in (".bridge-album-a.jpg", ".bridge-album-b.jpg"):
             path = Path.home() / "workspace" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b"jpg")
             files.append(path)
         try:
@@ -203,6 +204,7 @@ class MediaFinalTests(unittest.TestCase):
         files = []
         for name in (".bridge-caption-a.jpg", ".bridge-caption-b.jpg"):
             path = Path.home() / "workspace" / name
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(b"jpg")
             files.append(path)
         try:

@@ -208,6 +208,7 @@ class Simulation(SimulationMixin, unittest.TestCase):
         self.b.process_update(upd)
         rec = self.b.pending(tier="business_private")["records"][0]
         target = Path.home() / "workspace" / ".bridge-file-approval-test.txt"
+        target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text("hello")
         try:
             result = self.b.send_record(rec["id"], file_path=target)

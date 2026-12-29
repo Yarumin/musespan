@@ -208,6 +208,7 @@ class LimitsSecurityTests(unittest.TestCase):
 
     def test_file_rules_owner_admin_ordinary_and_sensitive(self):
         ordinary_file = Path.home() / "workspace" / ".synthetic-note.txt"
+        ordinary_file.parent.mkdir(parents=True, exist_ok=True)
         ordinary_file.write_text("synthetic", encoding="utf-8")
         sensitive = Path.home() / "workspace" / ".synthetic-token.txt"
         sensitive.write_text("synthetic", encoding="utf-8")
