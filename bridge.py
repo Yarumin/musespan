@@ -5896,7 +5896,7 @@ class Bridge:
             overrides = (f"\n🎛 {num(s['business_chat_overrides'])} with separate settings."
                          if s.get("business_chat_overrides") else "")
             return (
-                f"✨ <b>{self.assistant_name()}</b>\n"
+                "✨ <b>MuseSpan</b>\n"
                 "━━━━━━━━━━━━━━\n"
                 f"{headline}{queue}{drafts}\n\n"
                 "<blockquote>"
@@ -5938,16 +5938,16 @@ class Bridge:
                 else "پردازش: در حال آماده‌شدن")
         error = (f"\n⚠️ خطا: {error_stage}"
                  + (f" · کد {error_code}" if error_code else "")
-                 + ". doctor را اجرا کن."
+                 + "؛ بررسی سلامت را اجرا کن."
                  if s.get("last_error") else "")
         overrides = (f"\n🎛 {num(s['business_chat_overrides'])} چت با تنظیم جداگانه."
                      if s.get("business_chat_overrides") else "")
         return (
-            f"✨ <b>{self.assistant_name()}</b>\n"
+            "✨ <b>MuseSpan</b>\n"
             "━━━━━━━━━━━━━━\n"
             f"{headline}{queue}{drafts}\n\n"
             "<blockquote>"
-            f"💬 <b>چت‌های منتخب</b>\nChat Automation/Business: {account}\n"
+            f"💬 <b>چت‌های منتخب</b>\nاتصال تجاری تلگرام: {account}\n"
             f"رفتار: {mode_fa} · تحویل: {delivery_fa}{overrides}\n\n"
             f"👥 گروه‌ها: {groups}\n\n"
             f"{warm} · نسخه {s['version']}{error}"
@@ -6091,7 +6091,7 @@ class Bridge:
             status = "🟠 Connected · cannot reply" if en else "🟠 متصل · اجازه پاسخ ندارد"
         else:
             status = "⚪ Not connected" if en else "⚪ متصل نیست"
-        return f"💬 Chat Automation/Business: <b>{status}</b>"
+        return (f"💬 Chat Automation/Business: <b>{status}</b>" if en else f"💬 اتصال تجاری تلگرام: <b>{status}</b>")
 
     def _account_routes_text(self, cfg=None) -> str:
         cfg = cfg or self.config()
@@ -6112,7 +6112,7 @@ class Bridge:
             "کاربرد: مسیر اصلی پی‌وی‌های منتخب.\n\n"
             "👤 <b>حساب ذخیره‌شده (یوزربات)</b>\n"
             "فعال‌سازی: همین بخش ← ➕ افزودن حساب تلگرام؛ در چت Muse تأیید کن، بعد کد کوتاه یک‌بارمصرف و اطلاعات ورود را فقط در Space خصوصی Muse وارد کن.\n"
-            "راه‌اندازی پیش‌فرض به دسترسی برنامه Muse نیاز دارد؛ لینک داخل ربات فقط با هاست HTTPS واقعی و reverse proxy تنظیم‌شده توسط مالک ممکن است.\n"
+            "راه‌اندازی پیش‌فرض به دسترسی برنامه Muse نیاز دارد؛ لینک داخل ربات فقط با هاست HTTPS واقعی و پروکسی معکوس تنظیم‌شده توسط مالک ممکن است.\n"
             "کاربرد: فقط کار تأییدشده‌ای که Automation نمی‌تواند انجام دهد، مثل تاریخچه گروه یا کانال خصوصی در دسترس‌نبودن. هر استفاده تأیید مالک می‌خواهد.")
 
     # ---------- stored-account panel ----------
@@ -6788,7 +6788,7 @@ class Bridge:
             "",
             ("💬 Selected chats: Automation first · 👤 Stored account: approved fallback only."
              if en else
-             "💬 چت منتخب: اول Automation · 👤 حساب ذخیره‌شده: فقط پشتیبان تأییدشده."),
+             "💬 چت منتخب: اول اتصال تجاری · 👤 حساب ذخیره‌شده: فقط پشتیبان تأییدشده."),
         ])
         if configured:
             lines.append(

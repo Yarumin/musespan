@@ -75,10 +75,12 @@ class UiLanguageUxTests(unittest.TestCase):
 
     def test_repo_link_is_footer_only_in_panel_and_help_home(self):
         link = f'<a href="{REPOSITORY_URL}">'
-        for lang, label in (("fa", "MuseSpan در GitHub"),
+        for lang, label in (("fa", "\u2066MuseSpan on GitHub\u2069"),
                             ("en", "MuseSpan on GitHub")):
             self.bridge.update_config(
                 lambda c, lang=lang: c.__setitem__("ui_language", lang))
+            self.assertTrue(self.bridge.status_text().startswith(
+                "✨ <b>MuseSpan</b>\n"))
             for text in (self.bridge.status_text(),
                          self.bridge.help_text("home")):
                 self.assertEqual(text.count(REPOSITORY_URL), 1)
@@ -352,7 +354,7 @@ class UiLanguageUxTests(unittest.TestCase):
 
                 account, account_markup = self.bridge._account_view(
                     "owner", actor_id=OWNER)
-                self.assertIn("Chat Automation/Business", account)
+                self.assertIn("اتصال تجاری تلگرام" if lang == "fa" else "Chat Automation/Business", account)
                 self.assertIn(
                     "ctl:account:help",
                     [b["callback_data"] for b in self.buttons(account_markup)])

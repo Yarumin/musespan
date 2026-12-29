@@ -149,14 +149,14 @@ class AccountBridgeTests(unittest.TestCase):
                 self.assertIn("ctl:account:help", callbacks)
                 self.assertIn("ctl:panel", callbacks)
                 self.assertIn("ctl:close", callbacks)
-                self.assertIn("Chat Automation/Business", text)
+                self.assertIn("اتصال تجاری تلگرام" if lang == "fa" else "Chat Automation/Business", text)
                 help_text, _help_markup = bridge._account_view(
                     "owner", section="help", actor_id=1001)
-                self.assertIn("Chat Automation/Business", help_text)
+                self.assertIn("اتصال تجاری تلگرام" if lang == "fa" else "Chat Automation/Business", help_text)
                 self.assertIn("Settings → Account → Chat Automation", help_text)
                 self.assertTrue("userbot" in help_text.casefold() or "یوزربات" in help_text)
                 selected_help = bridge.help_text("selected")
-                self.assertIn("Chat Automation/Business", selected_help)
+                self.assertIn("اتصال تجاری تلگرام" if lang == "fa" else "Chat Automation/Business", selected_help)
                 self.assertTrue("userbot" in selected_help.casefold() or "یوزربات" in selected_help)
                 for button in self.flat(markup):
                     self.assertRegex(button["text"], r"^[^A-Za-z\u0600-\u06FF]+\s")
@@ -225,7 +225,7 @@ class AccountBridgeTests(unittest.TestCase):
                                 for text in edits))
             routes = bridge._account_routes_text()
             self.assertIn("دسترسی برنامه Muse", routes)
-            self.assertIn("reverse proxy", routes)
+            self.assertIn("پروکسی معکوس", routes)
             self.assertIn("Muse app access", __import__("ui_text").text("account_help_text", "en"))
             answers = [p.get("text", "") for m, p in bridge.api.calls
                        if m == "answerCallbackQuery"]

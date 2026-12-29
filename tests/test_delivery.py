@@ -37,7 +37,7 @@ class DeliveryMatrix(unittest.TestCase):
      self.assertTrue(self.b.send_record(rec['id'],'پاسخ')['ok'])
  def test_panel_explains_selected_private_scope(self):
   text,markup=self.b._selected_view()
-  self.assertIn('چت‌های منتخب',text);self.assertIn('Chat Automation/Business:',text);self.assertIn('🟢 متصل',text);self.assertNotIn('رفتار یعنی',text);self.assertNotIn('تحویل یعنی',text)
+  self.assertIn('چت‌های منتخب',text);self.assertIn('اتصال تجاری تلگرام:',text);self.assertIn('🟢 متصل',text);self.assertNotIn('رفتار یعنی',text);self.assertNotIn('تحویل یعنی',text)
   buttons=[b['text'] for row in markup['inline_keyboard'] for b in row]
   self.assertTrue(any('رفتار:' in x for x in buttons))
   self.assertTrue(any('تحویل:' in x for x in buttons))
