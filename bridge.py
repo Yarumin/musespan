@@ -7551,11 +7551,7 @@ class Bridge:
             "consecutive replies unless the sender does. A contextual "
             "detail is one anchor, not a recurring topic/question: once mentioned "
             "or answered, move on unless sender reopens it; create the "
-            "next beat from their latest thread and vary the angle. "
-            "Thanks/closing courtesies end naturally: reaction or brief "
-            "reply, no forced continuation; do not introduce hearts or "
-            "endearments the sender did not use. A lone heart is mild "
-            "affection: match it briefly, never escalate to flirting."),
+            "next beat from their latest thread and vary the angle."),
         "intimate": (
             "MODE intimate: partner, not observer. Match sender "
             "intensity; judge explicitness; choose one move—reciprocal desire, teasing "
@@ -7820,6 +7816,9 @@ class Bridge:
         """
         tier = record.get("tier")
         if record.get("owner_trigger") or tier in ("owner_private", "admin_private"):
+            stripped = text.strip()
+            if len(stripped) <= 12 and "?" not in stripped and "؟" not in stripped:
+                return "react_or_reply:short"
             return "reply:direct"
         if tier in ("group_public", "business_private") \
                 and record.get("sender_role") != "owner":
