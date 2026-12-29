@@ -33,7 +33,6 @@ import signal
 import sys
 import threading
 import time
-import uuid
 from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any, Callable
@@ -352,7 +351,7 @@ class TelegramAPI:
         import mimetypes
         import urllib.request
 
-        boundary = "----muse-telegram-" + uuid.uuid4().hex
+        boundary = "----muse-telegram-" + secrets.token_hex(16)
         chunks: list[bytes] = []
         for key, value in fields.items():
             if value is None:
@@ -385,7 +384,7 @@ class TelegramAPI:
         import mimetypes
         import urllib.request
 
-        boundary = "----muse-telegram-" + uuid.uuid4().hex
+        boundary = "----muse-telegram-" + secrets.token_hex(16)
         chunks: list[bytes] = []
         for key, value in fields.items():
             if value is None:
@@ -510,7 +509,7 @@ def atomic_write_json(path: Path, data: Any, *, fsync: bool = True,
             os.chmod(backup, 0o600)
         except Exception:
             pass
-    tmp = path.with_suffix(path.suffix + f".{os.getpid()}.{uuid.uuid4().hex}.tmp")
+    tmp = path.with_suffix(path.suffix + f".{os.getpid()}.{secrets.token_hex(16)}.tmp")
     with tmp.open("w", encoding="utf-8") as fh:
         fh.write(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
         fh.flush()
@@ -5100,7 +5099,7 @@ class Bridge:
                     state, edited=edited, refresher_started=refresher,
                     duplicate_suppressed=True)
             adopted = message_id is not None
-            new_task_id = uuid.uuid4().hex[:16]
+            new_task_id = secrets.token_hex(8)
             if adopted:
                 # Adopt an existing bot-DM progress message (e.g. one
                 # already sent for this task): verify the bot can edit
@@ -6619,7 +6618,7 @@ class Bridge:
                         existing_id, owner)
                 return existing_id, False, status == "secure_entry", status
             resumed = status in ("pending", "failed", "secure_entry")
-            request_id = uuid.uuid4().hex[:16]
+            request_id = secrets.token_hex(8)
             state = {"request_id": request_id, "owner_id": owner,
                      "status": "preparing", "created_at": now_ts()}
             self._write_account_setup_state(state)
@@ -11181,7 +11180,7 @@ class Bridge:
         action_label = " ".join(str(action_label or "").split())[:200]
         if not title or not detail:
             raise ValueError("confirmation title and exact detail are required")
-        confirmation_id = uuid.uuid4().hex[:16]
+        confirmation_id = secrets.token_hex(8)
         entry = {
             "record_id": record_id,
             "tier": record.get("tier"),
@@ -14998,7 +14997,7 @@ class Bridge:
                     and (conn.get("rights") or {}).get("can_reply"):
                 raise ValueError("active + direct delivery; send directly instead")
             where = self.business_chat_name(record["chat_id"], cfg)
-        draft_id = uuid.uuid4().hex[:16]
+        draft_id = secrets.token_hex(8)
         draft = {
             "record_id": record_id, "tier": tier,
             "chat_id": record["chat_id"], "message_id": record.get("message_id"),
@@ -15107,7 +15106,7 @@ class Bridge:
         owner = self.config().get("owner_user_id")
         if not owner:
             raise ValueError("owner is not claimed yet")
-        approval_id = uuid.uuid4().hex[:16]
+        approval_id = secrets.token_hex(8)
         resolved_paths = [path.resolve() for path in paths]
         resolved = resolved_paths[0]
         approval = {
@@ -15273,7 +15272,7 @@ class Bridge:
                 resolved_files.append(str(resolved))
                 file_hashes[str(resolved)] = hashlib.sha256(
                     resolved.read_bytes()).hexdigest()
-        approval_id = uuid.uuid4().hex[:16]
+        approval_id = secrets.token_hex(8)
         now = now_ts()
         approval = {
             "record_id": record_id,
