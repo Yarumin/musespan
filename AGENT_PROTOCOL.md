@@ -130,9 +130,10 @@ Group modes: `mention`/`reply` (triggered only), `ambient`
 genuinely certain no action is needed, `certain_no_action`), `draft`
 (propose for owner approval instead of sending), and `off` (no queue).
 Triggered records normally receive a reply or reaction. Silence is valid
-for untriggered ambient records that add nothing, or when an owner silence
+for untriggered ambient records that add nothing, when an owner silence
 directive applies (`owner_directive_silence`, groups and selected chats
-alike).
+alike), or whenever the sender plainly does not expect an answer; a
+reaction alone may close such a message.
 
 ### business_private
 
