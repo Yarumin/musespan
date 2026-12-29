@@ -9,6 +9,8 @@
 [![CI](https://github.com/Yarumin/muse-telegram-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Yarumin/muse-telegram-bridge/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Release 1.0.0](https://img.shields.io/badge/release-1.0.0-brightgreen.svg)](https://github.com/Yarumin/muse-telegram-bridge/releases)
+[![Core: standard library only](https://img.shields.io/badge/core-stdlib%20only-lightgrey.svg)](pyproject.toml)
 
 نسخه 1.0.0 — پل خودمیزبان Telegram Bot API برای عامل شخصی Muse.
 
@@ -174,12 +176,5 @@ python3 run_tests.py
 
 [`CONTRIBUTING.md`](CONTRIBUTING.md)، [`CHANGELOG.md`](CHANGELOG.md) و
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) را ببینید.
-
-کد کوتاه یک‌بارمصرف ۱۰دقیقه‌ای در پی‌وی مالک ارسال می‌شود تا در Space خصوصی وارد شود؛ عامل پس از فراخوانی `beginSetup` با payload پل (`request_id`، `public_key_jwk`، `code_hash`، `expires_at`، `language`؛ فقط هش، هرگز خود کد) کارت/پیوند Space را در چت Muse نشان می‌دهد. Space خصوصی نشانی عمومی ندارد، پس دکمه 🔐 فقط وقتی در پی‌وی می‌آید که `account_setup_space_url` با یک نشانی https واقعی تنظیم شده باشد؛ وگرنه راه‌اندازی پیش‌فرض به دسترسی برنامه Muse نیاز دارد و پیام ربات صادقانه می‌گوید Space را از چت Muse باز کنید؛ لینک داخل ربات فقط با هاست HTTPS واقعی و reverse proxy تنظیم‌شده توسط مالک ممکن است. صفحه میزبانی قدیمی `account_setup_public_base_url` دیگر در جریان ربات استفاده نمی‌شود. پیام‌های آماده‌سازی و کد کوتاه فقط دکمه ✖️ لغو افزودن حساب دارند (به‌علاوه لینک اختیاری HTTPS). مالک می‌تواند افزودن حساب را از پنل لغو کند؛ لغو، انقضا یا خطای نهایی وضعیت راه‌اندازی را پاک می‌کند و دکمه **➕ افزودن حساب تلگرام** برمی‌گردد. با هر سیگنال flood/restriction تلگرام، واسطه فوراً متوقف می‌شود، به مالک اطلاع می‌دهد، در مدت انتظار retry نمی‌کند و بعد از آن با بودجه کمتر و فاصله طولانی آهسته برمی‌گردد؛ سیگنال تکراری مدار و دوره بازگشت را طولانی‌تر می‌کند.
-
-
-### رجیستری عملیات دقیق گسترده
-
-قابلیت‌های حساب ذخیره‌شده registry/schema-driven هستند: هر عملیات مجاز یک schema دقیق، bucket/cost/cap جداگانه، و validation/pacing/approval/delivery مشترک دارد. عملیات دقیق شامل ساخت/ویرایش چت، کانال و گروه، دعوت/عضویت/ترک، عضو/ادمین/بن/آن‌بن/محدودیت، پین/آن‌پین، فوروارد/کپی، نظرسنجی، آرشیو/بی‌صدا/خوانده‌شده/پین گفت‌وگو، حالت آهسته/فروم/امضا/عضویت برای ارسال/ممنوعیت فوروارد، موضوع فروم، مخاطب عمومی/مسدودکردن، پین/حذف استوری، نام/بیوی پروفایل، پیام زمان‌بندی‌شده و پیش‌نویس، و خواندن محدود اعضا/مخاطب‌ها/جست‌وجوی عمومی/پوشه‌ها/پین‌ها/زمان‌بندی‌ها/چت‌های مشترک/موضوع‌هاست. هر عملیات یک هدف و محدوده دقیق، approval-bound و result-sanitized است. MTProto دلخواه، credential/session/security/phone/privacy/payment، دعوت/پیام انبوه یا عملیات bulk وجود ندارد.
 
 </div>

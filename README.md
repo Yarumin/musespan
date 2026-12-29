@@ -150,7 +150,6 @@ documented in [`SECURITY.md`](SECURITY.md) and
 | [`BROKER_PROTOCOL.md`](BROKER_PROTOCOL.md) | Stored-account broker protocol (loaded on demand) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release history |
 
-Source: https://github.com/Yarumin/muse-telegram-bridge
 
 ## Support
 
