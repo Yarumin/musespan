@@ -1,0 +1,15 @@
+config.json
+config.json.bak
+state/
+media/
+tmp/
+__pycache__/
+*.pyc
+*.bak
+*.lock
+*.pid
+*.log
+.env*
+*.session
+*.session-journal
+user_account/

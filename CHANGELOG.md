@@ -1,0 +1,31 @@
+# Changelog
+
+## 1.0.0
+
+- Self-hosted Telegram Bot API bridge for Muse with owner, admin, group,
+  channel, and selected-chat trust tiers.
+- Group modes, selected-chat behaviour/delivery settings, drafts, media,
+  reactions, destinations, and file approvals.
+- Chat-scoped and global owner directives.
+- Persian/English deterministic UI, grouped help, paginated panel lists,
+  and scoped confirmations.
+- Bounded context/media retention, anti-spam limits, outgoing anti-loop
+  caps, claim fencing, structured decision logging, and `doctor`.
+- Optional stored Telegram account broker with exact owner approval,
+  revocable read/search grants, and Automation-first routing.
+- Encrypted Muse Space account-setup relay: browser-side
+  RSA-OAEP-256 + AES-256-GCM encryption to a one-time broker keypair,
+  one-time short code in the owner DM, ciphertext-only agent relay.
+- Risk-balanced broker pacing, minimal history fetching, grouped-album
+  completion, exact-caption photo/album delivery, deferred-request
+  scheduling, and duplicate suppression.
+- Claim-expiry recovery and typing cleanup so stale work cannot leave a
+  chat apparently active.
+- Prior-art and attribution notes in `THIRD_PARTY_NOTICES.md`.
+- Final pre-publication review: broker protocol split into on-demand
+  `BROKER_PROTOCOL.md` (ordinary chat no longer loads it), bounded
+  directive injection, broker-media retention, partial-queue-tail and
+  claimed-batch recovery, claim-renew fencing inside the lock, correct
+  cancellation locks, file-approval captions on the card, invite-link
+  export treated as a write, no auto-retry of flooded writes, and
+  future-only scheduled messages.
