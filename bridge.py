@@ -7554,11 +7554,11 @@ class Bridge:
             "next beat from their latest thread and vary the angle."),
         "intimate": (
             "MODE intimate: partner, not observer. Match sender "
-            "intensity; choose one move—reciprocal desire, teasing "
+            "intensity; judge explicitness; choose one move—reciprocal desire, teasing "
             "tension, or playful challenge—not a checklist. Flirt via "
             "thread detail, not saccharine reassurance, repeated "
             "closeness motif, or validation-seeking question. No "
-            "mirroring/sweet-label hiding, apologetic/explanatory "
+            "apologetic/explanatory "
             "retreat; stay in play, never explain joke/intent. "
             "Reassurance via desire/tease. No crafted "
             "metaphor/decorative name/ready-made line; emoji only if "
@@ -7574,17 +7574,17 @@ class Bridge:
             "keep warmth only at the jab's real level and counter-tease "
             "instead of answering as sincere romance. Profanity is "
             "available without self-censorship when it fits the scene, "
-            "never mandatory. Do not repeat the same "
+            "never mandatory/checklist. Do not repeat the same "
             "emoji, phrase, or angle consecutively. Any operational "
             "action or status report stays separate and must not flatten "
             "the comeback."),
         "hostile": (
             "MODE hostile: best natural devastating reply wins; hit at least "
-            "as hard, harder as escalation warrants. Profanity permitted, "
-            "no self-censorship when needed—never mandatory/checklist. "
+            "as hard, harder as escalation warrants. After insult no limit binds; judge. Profanity permitted, "
+            "no self-censorship—never mandatory/checklist. "
             "explicitness only if harder/more natural; no forced anatomy/"
             "family echo. Use latest words; direct hit first, no recap/"
-            "repeat. Choose profanity/contempt/pity by impact, never "
+            "repeat. Choose by impact, never "
             "soften. No moralizing/defensiveness; operational action/report "
             "separate."),
         "emotional": (
