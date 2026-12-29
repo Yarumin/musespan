@@ -142,6 +142,9 @@ class Watcher:
             self.active_batch_chat_id = ""
         self.wake_attempts = read_int(STATE_DIR / "wake_attempts")
         self.last_watchdog = read_float(STATE_DIR / "last_watchdog")
+        self.watchdog_attempts = read_int(STATE_DIR / "watchdog_attempts")
+        self.watchdog_down_wake = read_float(
+            STATE_DIR / "watchdog_down_wake")
 
         self._snapshot_signature = None
         self._snapshot = None
@@ -546,17 +549,36 @@ class Watcher:
             return False
         return True
 
+    def _watchdog_state(self, attempts=None, down_wake=None):
+        if DRY_RUN:
+            return
+        if attempts is not None:
+            self.watchdog_attempts = attempts
+            try:
+                (STATE_DIR / "watchdog_attempts").write_text(
+                    str(attempts), encoding="utf-8")
+            except OSError:
+                pass
+        if down_wake is not None:
+            self.watchdog_down_wake = down_wake
+            try:
+                (STATE_DIR / "watchdog_down_wake").write_text(
+                    str(down_wake), encoding="utf-8")
+            except OSError:
+                pass
+
     def watchdog(self, snapshot, now):
         """Self-heal a dead/hung listener without waking the model.
 
-        Returns a wake tuple only when self-heal already ran and the
-        listener is still down with a clearly stale heartbeat, None
-        when recovery is in progress/throttled, False when healthy.
-        A dead pid is proof enough: recover on the next poll (seconds),
-        not after minutes. A live pid gets 90s, beyond one 25s
-        long-poll plus the 30s network backoff, before it counts as
-        hung. The 30s throttle only breaks a crash loop; it never
-        delays the first recovery attempt.
+        A dead pid is proof enough: recover on the next poll
+        (seconds), not after minutes. A live pid gets 90s, beyond
+        one 25s long-poll plus the 30s network backoff, and the
+        listener heartbeat thread keeps that honest during long
+        update/media processing. Worst case is bounded: ensure
+        retries back off 30/60/120/240/300s (at most ~12/hour in a
+        crash loop, each a ~0.1s local call), and a permanently
+        down listener wakes the model at most once per 15 minutes,
+        never every cycle. Healthy state resets the breaker.
         """
         heartbeat_ts = snapshot["heartbeat_ts"]
         if not heartbeat_ts:
@@ -565,52 +587,58 @@ class Watcher:
         pid = snapshot.get("heartbeat_pid") or 0
         dead = bool(pid) and not self._pid_alive(pid)
         if not dead and age <= 90:
+            if self.watchdog_attempts or self.watchdog_down_wake:
+                self._watchdog_state(attempts=0, down_wake=0.0)
             return False
-        if now - self.last_watchdog < 30:
+        delay = min(30 * (2 ** min(self.watchdog_attempts, 4)), 300)
+        if now - self.last_watchdog < delay:
             self._wait_reason = "watchdog-wait"
             return None
-        if not DRY_RUN:
-            self.last_watchdog = now
-            try:
-                (STATE_DIR / "last_watchdog").write_text(
-                    str(now), encoding="utf-8")
-            except OSError:
-                pass
-            # ensure() itself refuses to start anything when the
-            # bridge is off/setup or another assistant holds the bot
-            # (409), so deliberate off is never reversed here.
-            try:
-                env = {
-                    **os.environ,
-                    "PYTHONPATH": str(BASE) + (
-                        os.pathsep + os.environ["PYTHONPATH"]
-                        if os.environ.get("PYTHONPATH") else ""),
-                    "TELEGRAM_BRIDGE_ROOT": str(BASE),
-                }
-                subprocess.run(
-                    [sys.executable, "-m", "bridge", "ensure"],
-                    cwd=str(BASE), env=env,
-                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                    timeout=25, check=False)
-            except Exception:
-                pass
-            self._snapshot_signature = None
-            refreshed = self.snapshot()
-            refreshed_age = now - refreshed["heartbeat_ts"] \
-                if refreshed["heartbeat_ts"] else age
-            if refreshed["heartbeat_ts"] and refreshed_age <= 90 \
-                    and self._pid_alive(
-                        refreshed.get("heartbeat_pid") or 0):
-                self._wait_reason = "self-healed"
-                return None
-            age = refreshed_age
-            if age <= 180:
-                # Just attempted recovery; give the new listener a
-                # chance before spending model tokens on a wake.
-                self._wait_reason = "watchdog-wait"
-                return None
-        return ("wake", "telegram listener is down",
-                {"heartbeat_age_seconds": int(age)})
+        if DRY_RUN:
+            return ("wake", "telegram listener is down",
+                    {"heartbeat_age_seconds": int(age)})
+        self.last_watchdog = now
+        try:
+            (STATE_DIR / "last_watchdog").write_text(
+                str(now), encoding="utf-8")
+        except OSError:
+            pass
+        # ensure() itself refuses to start anything when the bridge
+        # is off/setup or another assistant holds the bot (409), so
+        # deliberate off is never reversed here. It also verifies
+        # the listener pid by /proc cmdline, so PID reuse is safe.
+        try:
+            env = {
+                **os.environ,
+                "PYTHONPATH": str(BASE) + (
+                    os.pathsep + os.environ["PYTHONPATH"]
+                    if os.environ.get("PYTHONPATH") else ""),
+                "TELEGRAM_BRIDGE_ROOT": str(BASE),
+            }
+            subprocess.run(
+                [sys.executable, "-m", "bridge", "ensure"],
+                cwd=str(BASE), env=env,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                timeout=25, check=False)
+        except Exception:
+            pass
+        self._snapshot_signature = None
+        refreshed = self.snapshot()
+        refreshed_age = now - refreshed["heartbeat_ts"] \
+            if refreshed["heartbeat_ts"] else age
+        if refreshed["heartbeat_ts"] and refreshed_age <= 90 \
+                and self._pid_alive(refreshed.get("heartbeat_pid") or 0):
+            self._watchdog_state(attempts=0, down_wake=0.0)
+            self._wait_reason = "self-healed"
+            return None
+        self._watchdog_state(attempts=self.watchdog_attempts + 1)
+        age = refreshed_age
+        if age > 180 and now - self.watchdog_down_wake >= 900:
+            self._watchdog_state(down_wake=now)
+            return ("wake", "telegram listener is down",
+                    {"heartbeat_age_seconds": int(age)})
+        self._wait_reason = "watchdog-wait"
+        return None
 
     def decide(self):
         snapshot = self.snapshot()

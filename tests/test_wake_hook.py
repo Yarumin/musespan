@@ -375,6 +375,30 @@ class WakeHookTests(unittest.TestCase):
         self.write_config(mode="setup")
         self.assertEqual(self.run_hook()[:2], ("silent", "not-live"))
 
+    def test_crash_loop_backoff_grows_and_caps_ensure_rate(self):
+        self.write_heartbeat(age=600, pid=999999)
+        (self.state / "watchdog_attempts").write_text("3")
+        (self.state / "last_watchdog").write_text(
+            str(time.time() - 60))
+        # 4th retry waits 240s, not 30s: no ensure storm.
+        self.assertEqual(self.run_hook()[:2],
+                         ("silent", "watchdog-wait"))
+
+    def test_permanent_failure_wakes_model_once_not_every_cycle(self):
+        # Live mode against a base with no bridge module: ensure
+        # fails, heartbeat stays stale. First cycle may wake once;
+        # the next must stay silent (15-minute wake cap).
+        self.write_heartbeat(age=600, pid=999999)
+        first = self.run_hook(
+            dry=False, TELEGRAM_BRIDGE_WAKE_SECONDS="0.2")
+        self.assertEqual(first[:2],
+                         ("wake", "telegram listener is down"))
+        second = self.run_hook(
+            dry=False, TELEGRAM_BRIDGE_WAKE_SECONDS="0.2")
+        self.assertEqual(second[0], "silent")
+        attempts = int((self.state / "watchdog_attempts").read_text())
+        self.assertEqual(attempts, 1)
+
 
 if __name__ == "__main__":
     unittest.main()
