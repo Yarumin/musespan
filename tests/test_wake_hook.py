@@ -333,6 +333,48 @@ class WakeHookTests(unittest.TestCase):
         # 50ms detection + 200ms micro-batch, with generous CI headroom.
         self.assertLess(elapsed, 1.0)
 
+    def write_heartbeat(self, age, pid):
+        (self.base / "state" / "heartbeat.json").write_text(
+            json.dumps({"ts": time.time() - age, "pid": pid}))
+
+    def test_dead_listener_recovers_immediately_not_after_minutes(self):
+        # Fresh heartbeat but the pid is gone: proof the listener died.
+        # Dry-run surfaces the watchdog decision as a wake; live mode
+        # runs ensure() at once instead of waiting 180s + 300s.
+        self.write_heartbeat(age=10, pid=999999)
+        decision, reason, _ = self.run_hook()
+        self.assertEqual((decision, reason),
+                         ("wake", "telegram listener is down"))
+
+    def test_hung_listener_stale_heartbeat_triggers_watchdog(self):
+        self.write_heartbeat(age=100, pid=os.getpid())
+        decision, reason, _ = self.run_hook()
+        self.assertEqual((decision, reason),
+                         ("wake", "telegram listener is down"))
+
+    def test_healthy_listener_within_poll_cycle_is_idle(self):
+        self.write_heartbeat(age=60, pid=os.getpid())
+        self.assertEqual(self.run_hook()[:2], ("silent", "idle"))
+
+    def test_watchdog_throttle_only_breaks_crash_loop(self):
+        self.write_heartbeat(age=10, pid=999999)
+        (self.state / "last_watchdog").write_text(str(time.time()))
+        self.assertEqual(self.run_hook()[:2],
+                         ("silent", "watchdog-wait"))
+        # After the short anti-loop window, recovery is attempted.
+        (self.state / "last_watchdog").write_text(
+            str(time.time() - 31))
+        decision, reason, _ = self.run_hook()
+        self.assertEqual((decision, reason),
+                         ("wake", "telegram listener is down"))
+
+    def test_dead_listener_never_revives_off_or_setup(self):
+        self.write_heartbeat(age=600, pid=999999)
+        self.write_config(enabled=False)
+        self.assertEqual(self.run_hook()[:2], ("silent", "off"))
+        self.write_config(mode="setup")
+        self.assertEqual(self.run_hook()[:2], ("silent", "not-live"))
+
 
 if __name__ == "__main__":
     unittest.main()

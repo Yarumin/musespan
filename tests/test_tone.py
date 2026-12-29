@@ -29,7 +29,7 @@ class ToneTests(unittest.TestCase):
         return texts
 
     def test_version_is_142(self):
-        self.assertEqual(VERSION, "1.0.1")
+        self.assertEqual(VERSION, "1.0.2")
 
     def test_rejected_greeting_and_canned_mapping_absent(self):
         rejected = "خبرا " + "پیش " + "توئه"

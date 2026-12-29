@@ -9,7 +9,7 @@
 [![CI](https://github.com/Yarumin/musespan/actions/workflows/ci.yml/badge.svg)](https://github.com/Yarumin/musespan/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
-[![Release 1.0.1](https://img.shields.io/badge/release-1.0.1-brightgreen.svg)](https://github.com/Yarumin/musespan/releases)
+[![Release 1.0.2](https://img.shields.io/badge/release-1.0.2-brightgreen.svg)](https://github.com/Yarumin/musespan/releases)
 [![Core: standard library only](https://img.shields.io/badge/core-stdlib%20only-lightgrey.svg)](pyproject.toml)
 
 عامل شخصی Muse را از تلگرام استفاده کنید؛ در پی‌وی خودتان، گروه‌های

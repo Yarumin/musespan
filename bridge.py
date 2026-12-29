@@ -46,7 +46,7 @@ from ui_text import (  # noqa: E402
     configured_language, normalize_language, text as ui_text,
 )
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 CONNECTOR = "custom.telegram"
 API_HOST = "api.telegram.org"
 ALLOWED_UPDATES = [
@@ -5754,7 +5754,7 @@ class Bridge:
             else "AGENT_PROTOCOL.md/BROKER_PROTOCOL.md missing next to bridge.py",
             code="protocol_missing",
             cause="The install copy is incomplete.",
-            fix="Restore AGENT_PROTOCOL.md and BROKER_PROTOCOL.md next to bridge.py from the same 1.0.1 package.")
+            fix="Restore AGENT_PROTOCOL.md and BROKER_PROTOCOL.md next to bridge.py from the same 1.0.2 package.")
         hook = self.root / "hooks" / "telegram-bridge-wake.sh"
         add("hook_script",
             "ok" if hook.exists() and os.access(hook, os.X_OK) else "warn",
@@ -17173,7 +17173,7 @@ class Bridge:
         if running:
             heartbeat = read_json(self.state / "heartbeat.json", {})
             age = now_ts() - int(heartbeat.get("ts") or 0)
-            if age <= 180:
+            if age <= 90:
                 return {"ok": True, "running": True, "pid": pid, **self.status()}
             # Hung listener: heartbeat is far beyond one long-poll cycle.
             self.audit("listener_hung_restart", pid=pid, heartbeat_age_seconds=age)

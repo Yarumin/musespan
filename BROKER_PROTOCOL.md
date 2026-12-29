@@ -1,6 +1,6 @@
 # Stored User-Account Broker Protocol
 
-Version 1.0.1. Read this file only when a record involves the stored
+Version 1.0.2. Read this file only when a record involves the stored
 Telegram account, account setup, or an `account:` result; ordinary chat
 never needs it. Core rules stay in AGENT_PROTOCOL.md.
 

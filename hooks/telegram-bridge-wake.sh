@@ -179,11 +179,16 @@ class Watcher:
             lease = {}
         heartbeat = load_json(self.heartbeat_path, {})
         heartbeat_ts = 0.0
+        heartbeat_pid = 0
         if isinstance(heartbeat, dict):
             try:
                 heartbeat_ts = float(heartbeat.get("ts") or 0)
             except Exception:
                 heartbeat_ts = 0.0
+            try:
+                heartbeat_pid = int(heartbeat.get("pid") or 0)
+            except Exception:
+                heartbeat_pid = 0
         fast_agent_ts = 0.0
         fast_agent_state = ""
         for name in ("fast_agent.json", "fast_agent_all.json",
@@ -253,6 +258,7 @@ class Watcher:
             "lease_size": int(lease.get("queue_bytes") or 0)
             if isinstance(lease.get("queue_bytes"), (int, float)) else 0,
             "heartbeat_ts": heartbeat_ts,
+            "heartbeat_pid": heartbeat_pid,
             "fast_agent_ts": fast_agent_ts,
             "fast_agent_state": fast_agent_state,
         }
@@ -526,13 +532,41 @@ class Watcher:
         except OSError:
             pass
 
-    def watchdog(self, snapshot, now):
-        """Return a wake tuple, None to keep waiting, or False if healthy."""
-        heartbeat_ts = snapshot["heartbeat_ts"]
-        age = now - heartbeat_ts if heartbeat_ts else 0
-        if not heartbeat_ts or age <= 180:
+    @staticmethod
+    def _pid_alive(pid):
+        if not pid or pid <= 0:
             return False
-        if now - self.last_watchdog < 300:
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        except PermissionError:
+            return True
+        except OSError:
+            return False
+        return True
+
+    def watchdog(self, snapshot, now):
+        """Self-heal a dead/hung listener without waking the model.
+
+        Returns a wake tuple only when self-heal already ran and the
+        listener is still down with a clearly stale heartbeat, None
+        when recovery is in progress/throttled, False when healthy.
+        A dead pid is proof enough: recover on the next poll (seconds),
+        not after minutes. A live pid gets 90s, beyond one 25s
+        long-poll plus the 30s network backoff, before it counts as
+        hung. The 30s throttle only breaks a crash loop; it never
+        delays the first recovery attempt.
+        """
+        heartbeat_ts = snapshot["heartbeat_ts"]
+        if not heartbeat_ts:
+            return False
+        age = now - heartbeat_ts
+        pid = snapshot.get("heartbeat_pid") or 0
+        dead = bool(pid) and not self._pid_alive(pid)
+        if not dead and age <= 90:
+            return False
+        if now - self.last_watchdog < 30:
             self._wait_reason = "watchdog-wait"
             return None
         if not DRY_RUN:
@@ -542,10 +576,9 @@ class Watcher:
                     str(now), encoding="utf-8")
             except OSError:
                 pass
-            # Self-heal without waking the model. ensure() itself refuses
-            # to start anything when the bridge is off/setup. Module form
-            # reuses the bytecode cache; cwd/PYTHONPATH locate the code
-            # and TELEGRAM_BRIDGE_ROOT pins this installation's state.
+            # ensure() itself refuses to start anything when the
+            # bridge is off/setup or another assistant holds the bot
+            # (409), so deliberate off is never reversed here.
             try:
                 env = {
                     **os.environ,
@@ -565,11 +598,18 @@ class Watcher:
             refreshed = self.snapshot()
             refreshed_age = now - refreshed["heartbeat_ts"] \
                 if refreshed["heartbeat_ts"] else age
-            if refreshed["heartbeat_ts"] and refreshed_age <= 180:
+            if refreshed["heartbeat_ts"] and refreshed_age <= 90 \
+                    and self._pid_alive(
+                        refreshed.get("heartbeat_pid") or 0):
                 self._wait_reason = "self-healed"
                 return None
             age = refreshed_age
-        return ("wake", "telegram listener heartbeat is stale",
+            if age <= 180:
+                # Just attempted recovery; give the new listener a
+                # chance before spending model tokens on a wake.
+                self._wait_reason = "watchdog-wait"
+                return None
+        return ("wake", "telegram listener is down",
                 {"heartbeat_age_seconds": int(age)})
 
     def decide(self):
@@ -583,6 +623,9 @@ class Watcher:
             self._wait_reason = "off"
             return None
 
+        watchdog = self.watchdog(snapshot, now)
+        if watchdog:
+            return watchdog
         candidates = self.candidates(snapshot)
         if not candidates and self.active_batch_ids and not DRY_RUN:
             self.active_batch_ids = []
@@ -601,9 +644,6 @@ class Watcher:
             if snapshot["records"]:
                 self._wait_reason = "paused-or-off"
                 return None
-            watchdog = self.watchdog(snapshot, now)
-            if watchdog:
-                return watchdog
             if watchdog is None:
                 return None
             self._wait_reason = "idle"

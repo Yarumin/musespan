@@ -67,10 +67,10 @@ class CoreRegressionTests(unittest.TestCase):
             "-1001", {"mode": mode, "title": "Group"}))
 
     def test_version_and_health_status(self):
-        self.assertEqual(VERSION, "1.0.1")
+        self.assertEqual(VERSION, "1.0.2")
         self.approve_group("ambient")
         status = self.bridge.status()
-        self.assertEqual(status["version"], "1.0.1")
+        self.assertEqual(status["version"], "1.0.2")
         self.assertIn("pending_drafts", status)
         self.assertIn("warm_agent_age_seconds", status)
         text = self.bridge.status_text()
