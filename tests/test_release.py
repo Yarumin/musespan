@@ -6,7 +6,7 @@ from pathlib import Path
 from bridge import Bridge, VERSION
 class ReleaseTests(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(VERSION,"1.0.2")
+        self.assertEqual(VERSION,"1.0.1")
         root=Path(__file__).resolve().parents[1]
         for name in ("pyproject.toml","README.md","README-fa.md","GUIDE-fa.md","HOOK_AND_CRON-fa.md","AGENT_PROTOCOL.md","BROKER_PROTOCOL.md","CHANGELOG.md"):
             path=root/name
@@ -22,7 +22,7 @@ class ReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             bridge=Bridge(Path(tmp))
             result=bridge.doctor()
-            self.assertEqual(result["version"],"1.0.2")
+            self.assertEqual(result["version"],"1.0.1")
             self.assertIn(result["overall"],("ok","warn","fail"))
             names={c["check"] for c in result["checks"]}
             self.assertTrue({"python","protocol","state_integrity","listener","queue"} <= names)

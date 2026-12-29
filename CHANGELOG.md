@@ -1,9 +1,5 @@
 # Changelog
 
-## 1.0.2
-
-- Faster listener self-heal: the wake hook now treats a dead listener pid as proof and runs `ensure` on the next poll (seconds), and a live pid with a heartbeat older than 90s (beyond one long-poll plus network backoff) as hung. The old 180s heartbeat threshold plus 300s watchdog throttle could delay recovery by minutes on a live machine. Ensure retries back off 30/60/120/240/300s in a crash loop and a permanently down listener wakes the model at most once per 15 minutes, so worst-case token/CPU cost stays bounded; a listener heartbeat thread prevents long update/media processing from looking hung. deliberate off, setup mode, and the 409 conflict path are unchanged, and self-heal still never wakes the model.
-
 ## 1.0.1
 
 - Fix the account connection guide appearing twice in the full help

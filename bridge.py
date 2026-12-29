@@ -46,7 +46,7 @@ from ui_text import (  # noqa: E402
     configured_language, normalize_language, text as ui_text,
 )
 
-VERSION = "1.0.2"
+VERSION = "1.0.1"
 CONNECTOR = "custom.telegram"
 API_HOST = "api.telegram.org"
 ALLOWED_UPDATES = [
@@ -5754,7 +5754,7 @@ class Bridge:
             else "AGENT_PROTOCOL.md/BROKER_PROTOCOL.md missing next to bridge.py",
             code="protocol_missing",
             cause="The install copy is incomplete.",
-            fix="Restore AGENT_PROTOCOL.md and BROKER_PROTOCOL.md next to bridge.py from the same 1.0.2 package.")
+            fix="Restore AGENT_PROTOCOL.md and BROKER_PROTOCOL.md next to bridge.py from the same 1.0.1 package.")
         hook = self.root / "hooks" / "telegram-bridge-wake.sh"
         add("hook_script",
             "ok" if hook.exists() and os.access(hook, os.X_OK) else "warn",
@@ -17045,25 +17045,6 @@ class Bridge:
             return 0
         (self.state / "listener.pid").write_text(str(os.getpid()), encoding="utf-8")
         self.heartbeat(mode="starting")
-        # Heartbeat thread: long update/media processing in the main
-        # loop must never look like a hung listener to the watchdog.
-        # It only refreshes the timestamp of this process's own
-        # heartbeat record, every 20s, at negligible cost.
-        def _heartbeat_thread() -> None:
-            while True:
-                time.sleep(20)
-                try:
-                    record = read_json(self.state / "heartbeat.json", {})
-                    if isinstance(record, dict) \
-                            and record.get("pid") == os.getpid():
-                        record["ts"] = now_ts()
-                        atomic_write_json(
-                            self.state / "heartbeat.json", record,
-                            fsync=False, backup=False)
-                except Exception:
-                    pass
-        threading.Thread(target=_heartbeat_thread, daemon=True,
-                         name="listener-heartbeat").start()
         # Startup identity: transient network failures retry in-process
         # instead of killing the listener until the watchdog wakes the model.
         backoff = 2
@@ -17192,7 +17173,7 @@ class Bridge:
         if running:
             heartbeat = read_json(self.state / "heartbeat.json", {})
             age = now_ts() - int(heartbeat.get("ts") or 0)
-            if age <= 90:
+            if age <= 180:
                 return {"ok": True, "running": True, "pid": pid, **self.status()}
             # Hung listener: heartbeat is far beyond one long-poll cycle.
             self.audit("listener_hung_restart", pid=pid, heartbeat_age_seconds=age)

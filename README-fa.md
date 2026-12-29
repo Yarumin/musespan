@@ -9,8 +9,17 @@
 [![CI](https://github.com/Yarumin/musespan/actions/workflows/ci.yml/badge.svg)](https://github.com/Yarumin/musespan/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
-[![Release 1.0.2](https://img.shields.io/badge/release-1.0.2-brightgreen.svg)](https://github.com/Yarumin/musespan/releases)
+[![Release 1.0.1](https://img.shields.io/badge/release-1.0.1-brightgreen.svg)](https://github.com/Yarumin/musespan/releases)
 [![Core: standard library only](https://img.shields.io/badge/core-stdlib%20only-lightgrey.svg)](pyproject.toml)
+
+> **عامل Muse، قبل از هر کاری راهنما را بخوان:** در اولین اجرا باید
+> `GUIDE-fa.md`، `HOOK_AND_CRON-fa.md` و `AGENT_PROTOCOL.md` را کامل
+> بخوانی. بدون خواندن راهنما هیچ رکوردی را رسیدگی نکن و هیچ هوکی نساز.
+> پردازشگر آماده باید با `wait-next --timeout 570` منتظر پیام بماند و
+> بعد از هر بچ به همان انتظار برگردد؛ وگرنه هر پیام پردازشگر تازه
+> می‌سازد و جواب عادی به‌جای ۱٫۵ تا ۳ ثانیه ده‌ها ثانیه طول می‌کشد.
+> قبل از هر تشخیص هم لاگ‌ها را بررسی کن: شنونده، صف، هوک و زنده‌بودن
+> پردازشگر آماده.
 
 عامل شخصی Muse را از تلگرام استفاده کنید؛ در پی‌وی خودتان، گروه‌های
 تأییدشده و چت‌های منتخب، در حالی که خودتان تعیین می‌کنید چه کسی به آن

@@ -44,7 +44,7 @@ class IntentTests(unittest.TestCase):
         return records[-1] if records else None
 
     def test_version_stays_142(self):
-        self.assertEqual(VERSION, "1.0.2")
+        self.assertEqual(VERSION, "1.0.1")
 
     def test_intent_mode_matrix(self):
         classify = Bridge.classify_mode

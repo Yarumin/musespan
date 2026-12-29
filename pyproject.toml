@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "musespan"
-version = "1.0.2"
+version = "1.0.1"
 description = "MuseSpan: self-hosted Telegram bridge for Muse: owner-approved DMs, groups, selected chats, drafts, media and approvals (EN/FA)"
 keywords = ["muse", "telegram", "telegram-bot", "telegram-bridge", "ai-agent", "personal-assistant", "self-hosted", "python", "long-polling", "persian"]
 classifiers = [

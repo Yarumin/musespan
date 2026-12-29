@@ -84,7 +84,7 @@ class MediaFinalTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_version_stays_142(self):
-        self.assertEqual(VERSION, "1.0.2")
+        self.assertEqual(VERSION, "1.0.1")
 
     def test_replied_to_voice_in_selected_chat_downloads(self):
         reply = {
