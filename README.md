@@ -143,7 +143,8 @@ documented in [`SECURITY.md`](SECURITY.md) and
 
 ## Support
 
-Use GitHub Issues for reproducible bugs and feature requests, without
+If you run into a problem, report it in GitHub Issues with the exact
+steps that led to it. Use Issues for feature requests too, without
 private or sensitive data. For a security issue, follow
 [`SECURITY.md`](SECURITY.md).
 

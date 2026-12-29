@@ -1,8 +1,9 @@
 ---
 name: Bug report
-about: Report a reproducible problem without private data
+about: Report a problem with the exact steps that led to it, without private data
 ---
 ## What happened
+## Steps that led to the problem
 ## Expected behavior
 ## Version and environment
 ## Redacted logs
