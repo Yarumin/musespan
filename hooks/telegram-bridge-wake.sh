@@ -567,7 +567,7 @@ class Watcher:
             except OSError:
                 pass
 
-    def watchdog(self, snapshot, now):
+    def watchdog(self, snapshot, now, blocking=True):
         """Self-heal a dead/hung listener without waking the model.
 
         A dead pid is proof enough: recover on the next poll
@@ -581,11 +581,13 @@ class Watcher:
         never every cycle. Healthy state resets the breaker.
         """
         heartbeat_ts = snapshot["heartbeat_ts"]
-        if not heartbeat_ts:
-            return False
-        age = now - heartbeat_ts
+        # A missing heartbeat in live mode is a down listener, not a
+        # healthy one; setup/off never reach here. Future timestamps
+        # (clock skew) clamp to age 0, but a dead pid still recovers.
+        age = max(0.0, now - heartbeat_ts) if heartbeat_ts else 9999.0
         pid = snapshot.get("heartbeat_pid") or 0
-        dead = bool(pid) and not self._pid_alive(pid)
+        dead = not heartbeat_ts or (bool(pid)
+                                    and not self._pid_alive(pid))
         if not dead and age <= 90:
             if self.watchdog_attempts or self.watchdog_down_wake:
                 self._watchdog_state(attempts=0, down_wake=0.0)
@@ -615,11 +617,27 @@ class Watcher:
                     if os.environ.get("PYTHONPATH") else ""),
                 "TELEGRAM_BRIDGE_ROOT": str(BASE),
             }
-            subprocess.run(
-                [sys.executable, "-m", "bridge", "ensure"],
-                cwd=str(BASE), env=env,
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                timeout=25, check=False)
+            if blocking:
+                subprocess.run(
+                    [sys.executable, "-m", "bridge", "ensure"],
+                    cwd=str(BASE), env=env,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=25, check=False)
+            else:
+                # Records are waiting: never let self-heal delay
+                # their wake. ensure is single-flight safe through
+                # the listener lock, so detach and move on.
+                subprocess.Popen(
+                    [sys.executable, "-m", "bridge", "ensure"],
+                    cwd=str(BASE), env=env,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    start_new_session=True)
+                self._watchdog_state(
+                    attempts=self.watchdog_attempts + 1)
+                self._wait_reason = "self-healing"
+                return None
         except Exception:
             pass
         self._snapshot_signature = None
@@ -633,7 +651,12 @@ class Watcher:
             return None
         self._watchdog_state(attempts=self.watchdog_attempts + 1)
         age = refreshed_age
-        if age > 180 and now - self.watchdog_down_wake >= 900:
+        # Escalating wake cap: first alert after 15m, then hourly,
+        # then every 4h. A day-long permanent failure costs single
+        # digit model wakes, not ~96.
+        wake_gap = (900 if self.watchdog_attempts < 5 else
+                    3600 if self.watchdog_attempts < 10 else 14400)
+        if age > 180 and now - self.watchdog_down_wake >= wake_gap:
             self._watchdog_state(down_wake=now)
             return ("wake", "telegram listener is down",
                     {"heartbeat_age_seconds": int(age)})
@@ -651,10 +674,11 @@ class Watcher:
             self._wait_reason = "off"
             return None
 
-        watchdog = self.watchdog(snapshot, now)
+        candidates = self.candidates(snapshot)
+        watchdog = self.watchdog(snapshot, now,
+                                 blocking=not candidates)
         if watchdog:
             return watchdog
-        candidates = self.candidates(snapshot)
         if not candidates and self.active_batch_ids and not DRY_RUN:
             self.active_batch_ids = []
             self.last_work_key = ""

@@ -399,6 +399,30 @@ class WakeHookTests(unittest.TestCase):
         attempts = int((self.state / "watchdog_attempts").read_text())
         self.assertEqual(attempts, 1)
 
+    def test_missing_heartbeat_in_live_mode_is_down_not_healthy(self):
+        (self.base / "state" / "heartbeat.json").unlink()
+        decision, reason, _ = self.run_hook()
+        self.assertEqual((decision, reason),
+                         ("wake", "telegram listener is down"))
+        self.write_config(enabled=False)
+        self.assertEqual(self.run_hook()[:2], ("silent", "off"))
+
+    def test_future_heartbeat_clock_skew_dead_pid_still_recovers(self):
+        self.write_heartbeat(age=-3600, pid=999999)
+        decision, reason, _ = self.run_hook()
+        self.assertEqual((decision, reason),
+                         ("wake", "telegram listener is down"))
+        self.write_heartbeat(age=-3600, pid=os.getpid())
+        self.assertEqual(self.run_hook()[:2], ("silent", "idle"))
+
+    def test_malformed_heartbeat_and_state_do_not_wake_or_crash(self):
+        (self.base / "state" / "heartbeat.json").write_text("{broken")
+        (self.state / "watchdog_attempts").write_text("garbage")
+        (self.state / "last_watchdog").write_text("garbage")
+        decision, reason, _ = self.run_hook()
+        self.assertEqual((decision, reason),
+                         ("wake", "telegram listener is down"))
+
 
 if __name__ == "__main__":
     unittest.main()
