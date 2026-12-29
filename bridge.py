@@ -46,7 +46,7 @@ from ui_text import (  # noqa: E402
     configured_language, normalize_language, text as ui_text,
 )
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 CONNECTOR = "custom.telegram"
 API_HOST = "api.telegram.org"
 ALLOWED_UPDATES = [
@@ -5754,7 +5754,7 @@ class Bridge:
             else "AGENT_PROTOCOL.md/BROKER_PROTOCOL.md missing next to bridge.py",
             code="protocol_missing",
             cause="The install copy is incomplete.",
-            fix="Restore AGENT_PROTOCOL.md and BROKER_PROTOCOL.md next to bridge.py from the same 1.0.0 package.")
+            fix="Restore AGENT_PROTOCOL.md and BROKER_PROTOCOL.md next to bridge.py from the same 1.0.1 package.")
         hook = self.root / "hooks" / "telegram-bridge-wake.sh"
         add("hook_script",
             "ok" if hook.exists() and os.access(hook, os.X_OK) else "warn",
@@ -7423,22 +7423,37 @@ class Bridge:
                        "active": "Maximally active"}[self._business_mode_for(None, cfg)]
             status_line = (f"{'🟢' if enabled else '🔴'} Current status: "
                            f"<b>{'On' if enabled else 'Off'}</b>")
+            # The standalone selected-chat section prepends the account
+            # guide, so the full help must use the bare selected body
+            # after the account section or the guide appears twice.
+            selected_en_body = HELP_EN["selected"]
             sections_en = {
                 "home": HELP_EN["home"].format(status_line=status_line, mode=mode_en)
                     + "\n\n" + ui_text("repo_footer", "en", url=REPOSITORY_URL),
                 "commands": self._commands_help_text(),
                 "private": HELP_EN["private"],
                 "account": self._account_routes_text(cfg),
-                "selected": self._account_routes_text(cfg) + "\n\n" + HELP_EN["selected"],
+                "selected": self._account_routes_text(cfg) + "\n\n" + selected_en_body,
                 "group": HELP_EN["group"],
                 "privacy": HELP_EN["privacy"].format(mode=mode_en),
                 "switch": HELP_EN["switch"],
                 "fix": HELP_EN["fix"],
             }
             if section == "all":
-                return "\n\n".join(sections_en[k] for k in
-                    ("commands", "private", "account", "selected", "group", "privacy", "switch", "fix"))
+                return "\n\n━━━━━━━━━━━━━━\n\n".join(
+                    selected_en_body if k == "selected" else sections_en[k]
+                    for k in ("commands", "private", "account", "selected",
+                              "group", "privacy", "switch", "fix"))
             return sections_en.get(section, sections_en["home"])
+        selected_body = (
+            "<b>💬 چت‌های منتخب</b>\n━━━━━━━━━━━━━━\n"
+            "<code>/mode silent</code>\n↳ بدون پاسخ یا ری‌اکشن\n\n"
+            "<code>/mode smart confirm</code>\n↳ پاسخ، ری‌اکشن یا سکوت\n\n"
+            "<code>/mode active confirm</code>\n↳ پاسخ به هر پیام معنادار\n\n"
+            "<code>/delivery draft</code>\n↳ تأیید پیش از ارسال\n\n"
+            "<code>/delivery direct confirm</code>\n↳ ارسال بدون تأیید\n\n"
+            "<code>/selected</code>\n↳ تنظیم جداگانه هر چت"
+        )
         sections = {
             "home": (
                 "<b>❓ راهنمای ربات</b>\n"
@@ -7459,16 +7474,10 @@ class Bridge:
                 "اطلاعات و ابزارهای تو فقط این‌جا یا در اپ Muse استفاده می‌شوند."
             ),
             "account": self._account_routes_text(cfg),
-            "selected": (
-                self._account_routes_text(cfg) + "\n\n"
-                "<b>💬 چت‌های منتخب</b>\n━━━━━━━━━━━━━━\n"
-                "<code>/mode silent</code>\n↳ بدون پاسخ یا ری‌اکشن\n\n"
-                "<code>/mode smart confirm</code>\n↳ پاسخ، ری‌اکشن یا سکوت\n\n"
-                "<code>/mode active confirm</code>\n↳ پاسخ به هر پیام معنادار\n\n"
-                "<code>/delivery draft</code>\n↳ تأیید پیش از ارسال\n\n"
-                "<code>/delivery direct confirm</code>\n↳ ارسال بدون تأیید\n\n"
-                "<code>/selected</code>\n↳ تنظیم جداگانه هر چت"
-            ),
+            # Standalone selected help prepends the account guide; the
+            # full help below uses selected_body alone after the account
+            # section so the guide is not duplicated.
+            "selected": self._account_routes_text(cfg) + "\n\n" + selected_body,
             "group": (
                 "<b>👥 گروه‌ها</b>\n━━━━━━━━━━━━━━\n"
                 "ربات را اضافه کن و گروه را در گفت‌وگوی خصوصی تأیید کن.\n"
@@ -7504,8 +7513,9 @@ class Bridge:
         if section == "commands":
             return self._commands_help_text()
         if section == "all":
-            return "\n\n".join(
-                self._commands_help_text() if k == "commands" else sections[k]
+            return "\n\n━━━━━━━━━━━━━━\n\n".join(
+                self._commands_help_text() if k == "commands"
+                else selected_body if k == "selected" else sections[k]
                 for k in ("commands", "private", "account", "selected", "group", "privacy", "switch", "fix"))
         return sections.get(section, sections["home"])
 
@@ -12007,11 +12017,10 @@ class Bridge:
             view = self._confirmations_view(notice)
         elif data == "help:all":
             if chat_id:
-                combined = "\n\n━━━━━━━━━━━━━━\n\n".join(
-                    self.help_text(part) for part in (
-                        "commands", "private", "account", "selected",
-                        "group", "privacy", "switch", "fix"))
-                self.send_text_raw(int(chat_id), combined, parse_mode="HTML")
+                # help_text("all") already de-duplicates the account
+                # guide shared by the account and selected sections.
+                self.send_text_raw(int(chat_id), self.help_text("all"),
+                                   parse_mode="HTML")
                 notice = "همه راهنما فرستاده شد 📖"
                 view = (notice, self.help_markup("home"))
         elif data.startswith("help:"):

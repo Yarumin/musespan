@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1
+
+- Fix the account connection guide appearing twice in the full help
+  («همه راهنما» / Full help) in both Persian and English. The account
+  and selected-chat sections each carry the guide standalone, so the
+  combined help now uses the bare selected-chat body after the account
+  section.
+
 ## 1.0.0
 
 - MuseSpan: your Muse, across Telegram.

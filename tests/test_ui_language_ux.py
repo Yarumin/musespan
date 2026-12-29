@@ -367,6 +367,15 @@ class UiLanguageUxTests(unittest.TestCase):
                 self.assertIn("Chat Automation", account_help)
                 self.assertIn("Chat Automation",
                               self.bridge.help_text("account"))
+                # Full help joins the account and selected sections;
+                # both carry the account guide standalone, so the
+                # combined text must contain it exactly once.
+                guide_title = ("راهنمای اتصال حساب" if lang == "fa"
+                               else "Account connection guide")
+                self.assertEqual(
+                    self.bridge.help_text("all").count(guide_title), 1)
+                self.assertEqual(
+                    self.bridge.help_text("selected").count(guide_title), 1)
 
                 for view in (self.bridge._selected_view(),
                              self.bridge._groups_view(),

@@ -1,6 +1,6 @@
 # MuseSpan — English guide
 
-Version 1.0.0. Installation is in [`INSTALL.md`](INSTALL.md). The fuller
+Version 1.0.1. Installation is in [`INSTALL.md`](INSTALL.md). The fuller
 Persian guide is [`GUIDE-fa.md`](GUIDE-fa.md); hook/cron details are in
 [`HOOK_AND_CRON-fa.md`](HOOK_AND_CRON-fa.md).
 

@@ -56,8 +56,8 @@ class LatencyRoutingTests(unittest.TestCase):
         return records[-1] if records else None
 
     def test_version_is_final_142(self):
-        self.assertEqual(VERSION, "1.0.0")
-        self.assertEqual(self.bridge.status()["version"], "1.0.0")
+        self.assertEqual(VERSION, "1.0.1")
+        self.assertEqual(self.bridge.status()["version"], "1.0.1")
 
     def test_owner_group_instruction_authorized_private_route(self):
         self.bridge.process_update(group_update(
@@ -262,7 +262,7 @@ class LatencyRoutingTests(unittest.TestCase):
             capture_output=True, text=True, timeout=30, env=env)
         self.assertEqual(result.returncode, 0, result.stderr)
         status = json.loads(result.stdout)
-        self.assertEqual(status["version"], "1.0.0")
+        self.assertEqual(status["version"], "1.0.1")
         self.assertFalse(status["listener_running"])
 
     def test_module_cli_root_env_is_isolated(self):
@@ -277,7 +277,7 @@ class LatencyRoutingTests(unittest.TestCase):
             cwd="/tmp", capture_output=True, text=True, timeout=30, env=env)
         self.assertEqual(result.returncode, 0, result.stderr)
         status = json.loads(result.stdout)
-        self.assertEqual(status["version"], "1.0.0")
+        self.assertEqual(status["version"], "1.0.1")
         self.assertFalse(status["listener_running"])
 
     def test_listener_process_matching_module_and_legacy_forms(self):

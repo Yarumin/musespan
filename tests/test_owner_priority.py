@@ -25,8 +25,8 @@ class OwnerPriorityTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_version(self):
-        self.assertEqual(VERSION, "1.0.0")
-        self.assertEqual(self.bridge.status()["version"], "1.0.0")
+        self.assertEqual(VERSION, "1.0.1")
+        self.assertEqual(self.bridge.status()["version"], "1.0.1")
 
     def test_family_insult_fragments_are_hostile(self):
         classify = Bridge.classify_mode

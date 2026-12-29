@@ -428,7 +428,12 @@ class HardeningTests(unittest.TestCase):
         self.assertTrue(self.bridge.config()["enabled"])
         self.assertEqual(self.bridge.pending()["records"], [])
 
-    def test_group_file_send_denied(self):
+    def test_group_file_needs_owner_approval(self):
+        # An ordinary group member's file is never sent directly: it
+        # becomes a one-time owner approval request. Use a plain
+        # workspace file so the result does not depend on where the
+        # checkout lives (a path under telegram-bridge/ is denied
+        # outright as sensitive, which masked this in some layouts).
         self.bridge.update_config(lambda c: c["groups"].__setitem__(
             "-1001", {"mode": "ambient", "title": "G"}))
         update = {"update_id": 60, "message": {
@@ -437,8 +442,17 @@ class HardeningTests(unittest.TestCase):
             "chat": {"id": -1001, "type": "supergroup", "title": "G"}}}
         self.bridge.process_update(update)
         record = self.bridge.pending()["records"][0]
-        with self.assertRaises(ValueError):
-            self.bridge.send_record(record["id"], file_path=Path(__file__))
+        target = Path.home() / "workspace" / ".bridge-group-file-test.txt"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("hello", encoding="utf-8")
+        try:
+            result = self.bridge.send_record(record["id"], file_path=target)
+            self.assertEqual(result["status"],
+                             "pending_owner_file_approval")
+            self.assertFalse(any(
+                method == "sendDocument" for method, _ in self.api.calls))
+        finally:
+            target.unlink(missing_ok=True)
 
     def test_owner_reenables_group_from_inside(self):
         self.bridge.update_config(lambda c: c["groups"].__setitem__(
