@@ -1,4 +1,4 @@
-# Telegram Bridge Agent Protocol
+# MuseSpan Agent Protocol
 
 Version 1.0.0
 

@@ -2,6 +2,8 @@
 
 ## 1.0.0
 
+- MuseSpan: your Muse, across Telegram.
+
 - Self-hosted Telegram Bot API bridge for Muse with owner, admin, group,
   channel, and selected-chat trust tiers.
 - Group modes, selected-chat behaviour/delivery settings, drafts, media,

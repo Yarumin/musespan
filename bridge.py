@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Yarumin
 # ============================================================
-# Muse Telegram Bridge
+# MuseSpan — Muse Telegram bridge
 # Original source: Yarumin, https://github.com/Yarumin
 #
 # This method and script were designed and built together by
