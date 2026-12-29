@@ -1,6 +1,6 @@
 # Telegram bridge watcher and periodic checks
 
-Version 1.0.1
+Version 1.1.0
 
 > **For the processing agent:** before the first run, read `GUIDE.md`,
 > `HOOK_AND_CRON.md`, and `AGENT_PROTOCOL.md` in full. The warm

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Yarumin
-# MuseSpan queue watcher.
+# NodBird queue watcher.
 #
 # Token/latency design:
 # - The Muse hook still polls every 5 seconds, but one invocation becomes a

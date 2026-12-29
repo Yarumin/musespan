@@ -1,6 +1,6 @@
 # Stored User-Account Broker Protocol
 
-Version 1.0.1. Read this file only when a record involves the stored
+Version 1.1.0. Read this file only when a record involves the stored
 Telegram account, account setup, or an `account:` result; ordinary chat
 never needs it. Core rules stay in AGENT_PROTOCOL.md.
 
@@ -193,7 +193,7 @@ not in the authorization or preparation path and only relays ciphertext
 plus the sanitized next step; decryption happens only in the isolated
 broker. One informational `account_setup_confirmation` record is queued
 per setup request so the processing agent visibly asks the owner in the
-Telegram processing chat whether they tapped Add Telegram account and,
+Muse processing chat whether they tapped Add Telegram account and,
 if so, to say continue here. It outranks ordinary same-chat work, is
 claimed alone through `next-batch` with a short 60-second claim, and
 the wake hook retries it even while the warm agent is busy; if the

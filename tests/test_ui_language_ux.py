@@ -75,12 +75,12 @@ class UiLanguageUxTests(unittest.TestCase):
 
     def test_repo_link_is_footer_only_in_panel_and_help_home(self):
         link = f'<a href="{REPOSITORY_URL}">'
-        for lang, label in (("fa", "MuseSpan on GitHub"),
-                            ("en", "MuseSpan on GitHub")):
+        for lang, label in (("fa", "NodBird on GitHub"),
+                            ("en", "NodBird on GitHub")):
             self.bridge.update_config(
                 lambda c, lang=lang: c.__setitem__("ui_language", lang))
             panel = self.bridge.status_text()
-            self.assertTrue(panel.startswith("✨ <b>MuseSpan</b>\n"))
+            self.assertTrue(panel.startswith("✨ <b>NodBird</b>\n"))
             self.assertIn("<blockquote>", panel)
             self.assertIn("</blockquote>", panel)
             for text in (self.bridge.status_text(),

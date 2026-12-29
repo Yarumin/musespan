@@ -44,7 +44,7 @@ class IntentTests(unittest.TestCase):
         return records[-1] if records else None
 
     def test_version_stays_142(self):
-        self.assertEqual(VERSION, "1.0.1")
+        self.assertEqual(VERSION, "1.1.0")
 
     def test_intent_mode_matrix(self):
         classify = Bridge.classify_mode
@@ -320,15 +320,14 @@ class IntentTests(unittest.TestCase):
         self.assertIn("Research wording inside a joke", protocol)
         self.assertIn("apology, reconciliation", protocol)
         self.assertIn("friendly_banter", protocol)
-        self.assertIn("every abrupt emotion or register shift", protocol)
-        self.assertIn("acknowledge the shift briefly in the first reply", protocol)
+        self.assertIn("Register shifts follow signal clarity", protocol)
+        self.assertIn("acknowledge\nthe shift briefly in the first reply", protocol)
         self.assertIn("carry none of the prior emotion into the next turn", protocol)
-        self.assertIn("never\nstay stuck in prior", protocol)
+        self.assertIn("Never stay stuck\nin prior", protocol)
         self.assertIn("overlay adjusts register", protocol)
         self.assertIn("never lowers a deliberate jab's real level",
                       protocol)
-        self.assertIn("Accept an apology, forgiveness, or affectionate "
-                      "turn\nunconditionally", protocol)
+        self.assertIn("Accept a clear apology, forgiveness, or affectionate turn", protocol)
         self.assertIn("Do not repeat the same phrase, expressive emoji",
                       protocol)
         self.assertIn("detail is one anchor, not a recurring topic",

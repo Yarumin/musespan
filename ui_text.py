@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any
 
 
-REPOSITORY_URL = "https://github.com/Yarumin/musespan"
+REPOSITORY_URL = "https://github.com/Yarumin/nodbird"
 
 
 def configured_language(value: Any) -> str | None:
@@ -100,7 +100,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
         "start_setup": "\n⚙️ راه‌اندازی کامل نیست.",
         "status": "📊 وضعیت",
         "help": "❓ راهنما",
-        "repo_footer": '🔗 <a href="{url}">MuseSpan on GitHub</a>',
+        "repo_footer": '🔗 <a href="{url}">NodBird on GitHub</a>',
         "selected": "💬 چت‌های منتخب",
         "groups": "👥 گروه‌ها",
         "contexts": "🗂 حافظه چت‌ها",
@@ -156,7 +156,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
         "delete": "🗑 حذف",
         "yes_delete": "🗑 بله، حذف کن",
         "yes_clear": "🗑 بله، پاک کن",
-        "yes_direct": "🚀 بله، مستقیم کن",
+        "yes_direct": "🚀 بله، مستقیم بفرست",
         "account": "👤 حساب تلگرام من",
         "confirmations": "✅ تأییدها",
         "blocked": "🛡️ کاربران محدود",
@@ -218,7 +218,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
         "start_setup": "\n⚙️ Setup is incomplete.",
         "status": "📊 Status",
         "help": "❓ Help",
-        "repo_footer": '🔗 <a href="{url}">MuseSpan on GitHub</a>',
+        "repo_footer": '🔗 <a href="{url}">NodBird on GitHub</a>',
         "selected": "💬 Selected chats",
         "groups": "👥 Groups",
         "contexts": "🗂 Chat memory",
@@ -274,7 +274,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
         "delete": "🗑 Delete",
         "yes_delete": "🗑 Yes, delete it",
         "yes_clear": "🗑 Yes, clear it",
-        "yes_direct": "🚀 Yes, direct",
+        "yes_direct": "🚀 Yes, send directly",
         "account": "👤 My Telegram account",
         "confirmations": "✅ Approvals",
         "blocked": "🛡️ Limited users",

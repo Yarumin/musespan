@@ -1,22 +1,22 @@
 <div dir="rtl" lang="fa">
 
-# MuseSpan — میوز شما، در سراسر تلگرام
+# NodBird — پل تلگرام برای Muse
 
-![MuseSpan — میوز شما، در سراسر تلگرام](docs/assets/social-preview.png)
+![NodBird — پل تلگرام برای Muse: پی‌وی شما، گروه‌های تأییدشده و چت‌های منتخب](docs/assets/social-preview.png)
 
 [English](README.md) · **پارسی**
 
-[![CI](https://github.com/Yarumin/musespan/actions/workflows/ci.yml/badge.svg)](https://github.com/Yarumin/musespan/actions/workflows/ci.yml)
+[![CI](https://github.com/Yarumin/nodbird/actions/workflows/ci.yml/badge.svg)](https://github.com/Yarumin/nodbird/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
-[![Release 1.0.1](https://img.shields.io/badge/release-1.0.1-brightgreen.svg)](https://github.com/Yarumin/musespan/releases)
+[![Release 1.1.0](https://img.shields.io/badge/release-1.1.0-brightgreen.svg)](https://github.com/Yarumin/nodbird/releases)
 [![Core: standard library only](https://img.shields.io/badge/core-stdlib%20only-lightgrey.svg)](pyproject.toml)
 
 عامل شخصی Muse را از تلگرام استفاده کنید؛ در پی‌وی خودتان، گروه‌های
 تأییدشده و چت‌های منتخب، در حالی که خودتان تعیین می‌کنید چه کسی به آن
 دسترسی داشته باشد و چه چیزی پیش از ارسال نیازمند تأیید شما باشد.
 
-**امتحانش کنید:** [آخرین نسخه](https://github.com/Yarumin/musespan/releases)
+**امتحانش کنید:** [آخرین نسخه](https://github.com/Yarumin/nodbird/releases)
 را بگیرید، ZIP را به Muse بدهید و از
 [راه‌اندازی با یک متن آماده](#راه‌اندازی-با-یک-متن-آماده) استفاده کنید.
 شروع آن بسته است: مالک، گروه و چت منتخب تا تأیید شما فعال نمی‌شوند.
@@ -66,7 +66,7 @@
 این مخزن یا فایل ZIP نسخه منتشرشده را همراه متنی شبیه زیر به Muse
 خودتان بدهید:
 
-> MuseSpan (پل تلگرام Muse) را در `~/workspace/telegram-bridge/` نصب کن.
+> NodBird (پل تلگرام برای Muse، غیررسمی) را در `~/workspace/telegram-bridge/` نصب کن.
 > پیش از هر کاری `README-fa.md`، `INSTALL.md`، `GUIDE-fa.md`،
 > `HOOK_AND_CRON-fa.md` و `AGENT_PROTOCOL.md` را کامل بخوان؛ پیش از
 > خواندن آن‌ها هیچ رکوردی را رسیدگی نکن و هیچ هوکی نساز. توکن ربات تلگرام را فقط از مسیر امن اتصال سفارشی Muse ثبت کن؛
@@ -168,6 +168,12 @@ bridge.py ── صف مجاز ── چت پردازش / hook در Muse
 - [راهنمای پیاده‌سازی](GUIDE-fa.md)
 - [ناظر و بررسی دوره‌ای](HOOK_AND_CRON-fa.md)
 - [پروتکل عامل پردازش](AGENT_PROTOCOL.md)
+
+## دارایی‌های برند
+
+لوگو، شخصیت و بنر در [`docs/assets/`](docs/assets/) هستند:
+[`logo.png`](docs/assets/logo.png)، [`mascot.png`](docs/assets/mascot.png)
+و [`social-preview.png`](docs/assets/social-preview.png) (بنر README و پیش‌نمایش اجتماعی).
 
 ## پشتیبانی
 

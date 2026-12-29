@@ -84,8 +84,8 @@ class BridgeRegressionTests(unittest.TestCase):
         return self.bridge.list_owner_directives()
 
     def test_version_panel_help_and_owner_command_menu(self):
-        self.assertEqual(VERSION, "1.0.1")
-        self.assertEqual(self.bridge.status()["version"], "1.0.1")
+        self.assertEqual(VERSION, "1.1.0")
+        self.assertEqual(self.bridge.status()["version"], "1.1.0")
         callbacks = {button["callback_data"]
                      for row in self.bridge.panel_markup()["inline_keyboard"]
                      for button in row}

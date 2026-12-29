@@ -1,14 +1,15 @@
-# MuseSpan — English guide
+# NodBird — English guide
 
-Version 1.0.1.
+Version 1.1.0.
 
 > **For the processing agent:** before the first run, read `GUIDE.md`,
 > `HOOK_AND_CRON.md`, and `AGENT_PROTOCOL.md` in full. The warm
 > processor waits with `wait-next --timeout 570` and returns to that
 > wait after each batch of messages. Before any diagnosis, check the
-> listener, queue, hook, and warm-processor logs. Installation is in [`INSTALL.md`](INSTALL.md). The fuller
-Persian guide is [`GUIDE-fa.md`](GUIDE-fa.md); hook/cron details are in
-[`HOOK_AND_CRON.md`](HOOK_AND_CRON.md).
+> listener, queue, hook, and warm-processor logs. Installation is in
+> [`INSTALL.md`](INSTALL.md). The fuller پارسی guide is
+> [`GUIDE-fa.md`](GUIDE-fa.md); hook/cron details are in
+> [`HOOK_AND_CRON.md`](HOOK_AND_CRON.md).
 
 ## Panel language
 
@@ -35,9 +36,9 @@ private information or owner-only capabilities. Owner and admin ordinary
 file sends are direct; ordinary-user files need owner approval for the
 exact file and destination. Pending approvals stay in `/confirmations`
 until the owner decides or the state changes. Abnormal spam gets cooldown,
-then a bridge-processing block. Outgoing anti-loop caps are non-owner
-12/30, unspecified owner work 50, and explicit exact owner count up to 500
-per record. Review limits with `/blocked`.
+then a bridge-processing block. Outgoing anti-loop caps per record are non-owner autonomous 12,
+non-owner explicit sequence 30, unspecified owner work 50, and explicit
+exact owner count up to 500. Review limits with `/blocked`.
 
 ## Health
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+- Rebrand: MuseSpan is now **NodBird** — a self-hosted Telegram bridge
+  for Muse (unofficial). The name reflects the core rule: nothing is
+  sent without the owner's nod. Repository, panel, docs, and banner now
+  carry the new name and identity; behaviour, access tiers, and the
+  queue/claim algorithms are unchanged from 1.0.1.
+- Earlier releases (1.0.0-1.0.1) were published as MuseSpan; their
+  entries below keep the original name for historical accuracy.
+
 ## 1.0.1
 
 - Fix the account connection guide appearing twice in the full help

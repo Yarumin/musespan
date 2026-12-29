@@ -3,10 +3,10 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "musespan"
-version = "1.0.1"
-description = "MuseSpan: self-hosted Telegram bridge for Muse: owner-approved DMs, groups, selected chats, drafts, media and approvals (EN/FA)"
-keywords = ["muse", "telegram", "telegram-bot", "telegram-bridge", "ai-agent", "personal-assistant", "self-hosted", "python", "long-polling", "persian"]
+name = "nodbird"
+version = "1.1.0"
+description = "NodBird: self-hosted Telegram bridge for Muse (unofficial): owner DM, approved groups and selected chats with approval controls (EN/FA)"
+keywords = ["muse", "telegram", "telegram-bot", "telegram-bridge", "ai-agent", "personal-assistant", "self-hosted", "python", "long-polling", "nodbird"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Environment :: Console",
@@ -26,10 +26,10 @@ authors = [{ name = "Yarumin" }]
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/Yarumin/musespan"
-Repository = "https://github.com/Yarumin/musespan"
-Releases = "https://github.com/Yarumin/musespan/releases"
-Issues = "https://github.com/Yarumin/musespan/issues"
+Homepage = "https://github.com/Yarumin/nodbird"
+Repository = "https://github.com/Yarumin/nodbird"
+Releases = "https://github.com/Yarumin/nodbird/releases"
+Issues = "https://github.com/Yarumin/nodbird/issues"
 
 [project.optional-dependencies]
 user-account = ["telethon>=1.36,<2", "python-socks[asyncio]>=2,<3"]

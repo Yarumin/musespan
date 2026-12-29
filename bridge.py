@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Yarumin
 # ============================================================
-# MuseSpan — Muse Telegram bridge
+# NodBird — Telegram bridge for Muse (unofficial)
 # Original source: Yarumin, https://github.com/Yarumin
 #
 # This method and script were designed and built together by
@@ -46,7 +46,7 @@ from ui_text import (  # noqa: E402
     configured_language, normalize_language, text as ui_text,
 )
 
-VERSION = "1.0.1"
+VERSION = "1.1.0"
 CONNECTOR = "custom.telegram"
 API_HOST = "api.telegram.org"
 ALLOWED_UPDATES = [
@@ -553,6 +553,9 @@ class Bridge:
         self.rate_windows: dict[str, float] = {}
         self._album_buffer: dict[str, list[tuple[dict[str, Any], dict[str, Any], float]]] = {}
         self._triggered_albums: dict[str, float] = {}
+        # Bound parallel media prefetch downloads; excess records simply
+        # download on demand when the agent asks, never queue threads.
+        self._prefetch_slots = threading.BoundedSemaphore(4)
         saved_rate = read_json(self.state / "rate.json", {})
         if isinstance(saved_rate, dict):
             cutoff = time.time() - 3600
@@ -1338,11 +1341,13 @@ class Bridge:
                 and not (self.config().get("paused")
                          and record.get("tier") in ("group_public",
                                                     "business_private")):
-            threading.Thread(
-                target=self._prefetch_media,
-                args=(record["id"],),
-                daemon=True,
-            ).start()
+            if self._prefetch_slots.acquire(blocking=False):
+                threading.Thread(
+                    target=self._prefetch_media,
+                    args=(record["id"],),
+                    daemon=True,
+                ).start()
+            # No free slot: skip prefetch; on-demand download still works.
         return True
 
     def _prefetch_media(self, record_id: str) -> None:
@@ -1354,6 +1359,18 @@ class Bridge:
                            error=type(exc).__name__)
             except Exception:
                 pass
+        finally:
+            try:
+                self._prefetch_slots.release()
+            except ValueError:
+                pass  # direct call without a reserved slot
+
+    def _remember_triggered_album(self, album_key: str) -> None:
+        now = time.time()
+        self._triggered_albums = {
+            key: ts for key, ts in self._triggered_albums.items()
+            if ts >= now - 300}
+        self._triggered_albums[album_key] = now
 
     _typing_chats: set[int] = set()
     _typing_lock = threading.Lock()
@@ -5754,7 +5771,7 @@ class Bridge:
             else "AGENT_PROTOCOL.md/BROKER_PROTOCOL.md missing next to bridge.py",
             code="protocol_missing",
             cause="The install copy is incomplete.",
-            fix="Restore AGENT_PROTOCOL.md and BROKER_PROTOCOL.md next to bridge.py from the same 1.0.1 package.")
+            fix="Restore AGENT_PROTOCOL.md and BROKER_PROTOCOL.md next to bridge.py from the same 1.1.0 package.")
         hook = self.root / "hooks" / "telegram-bridge-wake.sh"
         add("hook_script",
             "ok" if hook.exists() and os.access(hook, os.X_OK) else "warn",
@@ -5896,7 +5913,7 @@ class Bridge:
             overrides = (f"\n🎛 {num(s['business_chat_overrides'])} with separate settings."
                          if s.get("business_chat_overrides") else "")
             return (
-                "✨ <b>MuseSpan</b>\n"
+                "✨ <b>NodBird</b>\n"
                 "━━━━━━━━━━━━━━\n"
                 f"{headline}{queue}{drafts}\n\n"
                 "<blockquote>"
@@ -5943,7 +5960,7 @@ class Bridge:
         overrides = (f"\n🎛 {num(s['business_chat_overrides'])} چت با تنظیم جداگانه."
                      if s.get("business_chat_overrides") else "")
         return (
-            "✨ <b>MuseSpan</b>\n"
+            "✨ <b>NodBird</b>\n"
             "━━━━━━━━━━━━━━\n"
             f"{headline}{queue}{drafts}\n\n"
             "<blockquote>"
@@ -6113,7 +6130,7 @@ class Bridge:
             "👤 <b>حساب ذخیره‌شده (یوزربات)</b>\n"
             "فعال‌سازی: همین بخش ← ➕ افزودن حساب تلگرام؛ در چت Muse تأیید کن، بعد کد کوتاه یک‌بارمصرف و اطلاعات ورود را فقط در Space خصوصی Muse وارد کن.\n"
             "راه‌اندازی پیش‌فرض به دسترسی برنامه Muse نیاز دارد؛ لینک داخل ربات فقط با هاست HTTPS واقعی و پروکسی معکوس تنظیم‌شده توسط مالک ممکن است.\n"
-            "کاربرد: فقط کار تأییدشده‌ای که Automation نمی‌تواند انجام دهد، مثل تاریخچه گروه یا کانال خصوصی در دسترس‌نبودن. هر استفاده تأیید مالک می‌خواهد.")
+            "کاربرد: فقط کار تأییدشده‌ای که Automation نمی‌تواند انجام دهد، مثل تاریخچه گروه یا کانال خصوصیِ در دسترس‌نبوده. هر استفاده تأیید مالک می‌خواهد.")
 
     # ---------- stored-account panel ----------
     def _account_status_safe(self) -> dict[str, Any]:
@@ -6534,7 +6551,7 @@ class Bridge:
             "text": (
                 "ACCOUNT SETUP CONFIRMATION REQUEST. The exact owner "
                 "tapped Add Telegram account in the bot panel. Ask the "
-                "owner visibly in this Telegram processing chat, "
+                "owner visibly in this Muse processing chat, "
                 "concisely: «درخواست افزودن حساب تلگرام از پنل ربات "
                 "رسید. خودت دکمه را زدی؟ اگر آره، همین‌جا بگو ادامه "
                 "بده تا شروع کنیم.» Do not stay silent and do not ask "
@@ -6574,7 +6591,7 @@ class Bridge:
             "next_action": "ask_owner_confirmation_in_muse_chat",
             "mode": "deep_work", "mode_confidence": "high",
             "mode_directive": (
-                "Ask the owner visibly in this Telegram processing chat "
+                "Ask the owner visibly in this Muse processing chat "
                 "whether they tapped Add Telegram account and want to "
                 "continue; do not stay silent."),
             "lane": "fast", "queued_at": time.time(), "date": now_ts()}
@@ -7386,8 +7403,8 @@ class Bridge:
                     "ask": "/ask &lt;question&gt;" if lang == "en" else "/ask سؤال",
                     "directives": "/directives add global &lt;text&gt;\n/directives clear chat|global|all",
                     "language": "/language fa|en",
-                    "mode": "/mode silent|smart|active",
-                    "delivery": "/delivery draft|direct",
+                    "mode": "/mode silent|smart confirm|active confirm",
+                    "delivery": "/delivery draft|direct confirm",
                     "chatmode": "/chatmode &lt;chat-id&gt; silent|smart|active|default",
                     "chatdelivery": "/chatdelivery &lt;chat-id&gt; direct|draft|default",
                     "groupmode": "/groupmode mention|reply|ambient|active|draft|off",
@@ -7730,11 +7747,14 @@ class Bridge:
     def _is_intimate_text(cls, text: Any) -> bool:
         normalized = cls._normalized_mode_text(text)
         raw = str(text or "")
+        # Clear affection only. Mild endearments («عزیزم», «قربونت»,
+        # lone hearts, 🥰) stay casual and are matched at their level;
+        # bare «دوست دارم» is ambiguous ("دوست دارم برم").
         return any(marker in normalized for marker in (
-            "دوستت دارم", "دوست دارم", "عاشقتم", "عشقم", "عشق من",
-            "عزیزم", "عسلم", "قربونت", "دلم برات تنگ", "دوسم داری",
+            "دوستت دارم", "عاشقتم", "عشقم", "عشق من",
+            "دلم برات تنگ", "دوسم داری",
             "love you", "miss you")) or any(
-                marker in raw for marker in ("🥰", "😘", "😍"))
+                marker in raw for marker in ("😘", "😍"))
 
     @classmethod
     def _is_intimate_continuation(
@@ -13702,7 +13722,7 @@ class Bridge:
                 self.remember_message(message, surface="group_public")
                 return "rate_limited"
             if album_key and (triggered or reply_triggered):
-                self._triggered_albums[album_key] = time.time()
+                self._remember_triggered_album(album_key)
                 for old_update, old_message, _ts in self._album_buffer.pop(album_key, []):
                     old_record = self.make_record(old_update, old_message, "group_public")
                     old_record["group_mode"] = group_mode
@@ -17284,7 +17304,7 @@ def _require_confirm(given: str | None, expected: str) -> None:
 def main(argv: list[str] | None = None) -> int:
     import argparse
 
-    parser = argparse.ArgumentParser(description="Muse Telegram bridge")
+    parser = argparse.ArgumentParser(description="NodBird — Telegram bridge for Muse (unofficial)")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("listener")
     sub.add_parser("ensure")

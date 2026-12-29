@@ -84,7 +84,7 @@ class MediaFinalTests(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_version_stays_142(self):
-        self.assertEqual(VERSION, "1.0.1")
+        self.assertEqual(VERSION, "1.1.0")
 
     def test_replied_to_voice_in_selected_chat_downloads(self):
         reply = {
@@ -261,3 +261,27 @@ class MediaFinalTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PrefetchBoundTests(unittest.TestCase):
+    def test_prefetch_slots_bounded_and_released(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bridge = Bridge(Path(tmp), api=FakeAPI())
+            acquired = [bridge._prefetch_slots.acquire(blocking=False)
+                        for _ in range(5)]
+            self.assertEqual(acquired, [True, True, True, True, False])
+            for _ in range(4):
+                bridge._prefetch_slots.release()
+            # Direct call without a reserved slot must not raise.
+            bridge.download_record_media = lambda *a, **k: None
+            bridge._prefetch_media("rec-1")
+
+    def test_triggered_albums_pruned(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bridge = Bridge(Path(tmp), api=FakeAPI())
+            bridge._triggered_albums = {"old": time.time() - 301,
+                                        "fresh": time.time()}
+            bridge._remember_triggered_album("new")
+            self.assertNotIn("old", bridge._triggered_albums)
+            self.assertIn("fresh", bridge._triggered_albums)
+            self.assertIn("new", bridge._triggered_albums)

@@ -6,12 +6,22 @@ from pathlib import Path
 from bridge import Bridge, VERSION
 class ReleaseTests(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(VERSION,"1.0.1")
+        self.assertEqual(VERSION,"1.1.0")
         root=Path(__file__).resolve().parents[1]
         for name in ("pyproject.toml","README.md","README-fa.md","GUIDE-fa.md","HOOK_AND_CRON-fa.md","AGENT_PROTOCOL.md","BROKER_PROTOCOL.md","CHANGELOG.md"):
             path=root/name
             if path.exists():
                 self.assertIn(VERSION,path.read_text(encoding="utf-8"),name)
+    def test_brand_is_nodbird(self):
+        root=Path(__file__).resolve().parents[1]
+        for name in ("bridge.py","ui_text.py","pyproject.toml","README.md",
+                     "README-fa.md","AGENT_PROTOCOL.md","GUIDE.md",
+                     "GUIDE-fa.md","INSTALL.md","hooks/telegram-bridge-wake.sh"):
+            text=(root/name).read_text(encoding="utf-8")
+            self.assertNotIn("MuseSpan",text,name)
+            self.assertNotIn("musespan",text,name)
+        self.assertIn("github.com/Yarumin/nodbird",
+                      (root/"ui_text.py").read_text(encoding="utf-8"))
     def test_lanes(self):
         self.assertEqual(Bridge.lane_for_record({"tier":"owner_private","sender_role":"owner"}),"fast")
         self.assertEqual(Bridge.lane_for_record({"tier":"group_public","sender_role":"ordinary"}),"social")
@@ -22,7 +32,7 @@ class ReleaseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             bridge=Bridge(Path(tmp))
             result=bridge.doctor()
-            self.assertEqual(result["version"],"1.0.1")
+            self.assertEqual(result["version"],"1.1.0")
             self.assertIn(result["overall"],("ok","warn","fail"))
             names={c["check"] for c in result["checks"]}
             self.assertTrue({"python","protocol","state_integrity","listener","queue"} <= names)

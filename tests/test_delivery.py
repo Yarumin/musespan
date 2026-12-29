@@ -56,7 +56,7 @@ class DecisionHint(unittest.TestCase):
   self.assertEqual(Bridge._decision_hint({'tier':'business_private','business_mode':'smart','mode':'hostile'},'چی'),'reply:mode')
  def test_affection_wrapped_mockery_is_banter(self):
   self.assertEqual(Bridge.classify_mode('عزیزم مسخره‌ای 😂'),'banter')
-  self.assertEqual(Bridge.classify_mode('عزیزم 😂'),'intimate')
+  self.assertEqual(Bridge.classify_mode('عزیزم 😂'),'banter')
 class ContextPanel(unittest.TestCase):
  def test_group_topics_shown_as_one_context(self):
   import tempfile

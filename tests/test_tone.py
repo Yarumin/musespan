@@ -29,7 +29,7 @@ class ToneTests(unittest.TestCase):
         return texts
 
     def test_version_is_142(self):
-        self.assertEqual(VERSION, "1.0.1")
+        self.assertEqual(VERSION, "1.1.0")
 
     def test_rejected_greeting_and_canned_mapping_absent(self):
         rejected = "خبرا " + "پیش " + "توئه"
@@ -83,3 +83,8 @@ class LoneHeartRegressionTests(unittest.TestCase):
 
     def test_clear_affection_stays_intimate(self):
         self.assertTrue(Bridge._is_intimate_text("عاشقتم"))
+        self.assertTrue(Bridge._is_intimate_text("دوستت دارم"))
+
+    def test_mild_endearments_are_not_intimate(self):
+        for text in ("عزیزم", "قربونت", "عسلم", "🥰", "دوست دارم برم"):
+            self.assertFalse(Bridge._is_intimate_text(text), text)
