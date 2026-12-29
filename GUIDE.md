@@ -1,4 +1,4 @@
-# Muse Telegram Bridge — English guide
+# MuseSpan — English guide
 
 Version 1.0.0. Installation is in [`INSTALL.md`](INSTALL.md). The fuller
 Persian guide is [`GUIDE-fa.md`](GUIDE-fa.md); hook/cron details are in

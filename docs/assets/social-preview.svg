@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="Muse Telegram Bridge: a Telegram chat with a task checklist and owner approval">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="MuseSpan — Your Muse, across Telegram: a Telegram chat with a task checklist and owner approval">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#071122"/><stop offset=".55" stop-color="#0a1f38"/><stop offset="1" stop-color="#06303f"/>
@@ -33,9 +33,9 @@
     <text x="162" y="86" font-size="17" font-weight="700" letter-spacing="2.5" fill="#7dd3fc">MUSE × TELEGRAM</text>
     <text x="162" y="114" font-size="17" fill="#94a3b8">Self-hosted · owner-controlled</text>
 
-    <text x="62" y="208" font-size="57" font-weight="800" fill="#f8fafc">Muse Telegram</text>
-    <text x="62" y="272" font-size="57" font-weight="800" fill="#7dd3fc">Bridge</text>
-    <text x="64" y="324" font-size="25" fill="#cbd5e1">Your personal agent,</text>
+    <text x="62" y="220" font-size="72" font-weight="800" fill="#f8fafc">Muse<tspan fill="#7dd3fc">Span</tspan></text>
+    <text x="64" y="272" font-size="30" font-weight="700" fill="#7dd3fc">Your Muse, across Telegram</text>
+    <text x="64" y="324" font-size="25" fill="#cbd5e1">Your personal agent, in your DM,</text>
     <text x="64" y="358" font-size="25" fill="#cbd5e1">inside the chats you choose.</text>
 
     <g font-size="18" font-weight="600" fill="#bae6fd">
@@ -92,6 +92,4 @@
     <text x="1066" y="536" font-size="19" font-weight="600" text-anchor="middle" fill="#f8fafc">Edit draft</text>
   </g>
 
-  <ellipse cx="782" cy="472" rx="42" ry="13" fill="#000" opacity=".28" filter="url(#soft)"/>
-  <g clip-path="url(#edgeClip)"><use href="#jolly" clip-path="url(#pawClip)" transform="translate(502 168) rotate(-14 265 260)"/></g>
 </svg>

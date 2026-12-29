@@ -1,22 +1,22 @@
 <div dir="rtl" lang="fa">
 
-# پل تلگرام Muse
+# MuseSpan — میوز شما، در سراسر تلگرام
 
-![پل تلگرام Muse](docs/assets/social-preview.png)
+![MuseSpan — میوز شما، در سراسر تلگرام](docs/assets/social-preview.png)
 
 [English](README.md) · **پارسی**
 
-[![CI](https://github.com/Yarumin/muse-telegram-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Yarumin/muse-telegram-bridge/actions/workflows/ci.yml)
+[![CI](https://github.com/Yarumin/musespan/actions/workflows/ci.yml/badge.svg)](https://github.com/Yarumin/musespan/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
-[![Release 1.0.0](https://img.shields.io/badge/release-1.0.0-brightgreen.svg)](https://github.com/Yarumin/muse-telegram-bridge/releases)
+[![Release 1.0.0](https://img.shields.io/badge/release-1.0.0-brightgreen.svg)](https://github.com/Yarumin/musespan/releases)
 [![Core: standard library only](https://img.shields.io/badge/core-stdlib%20only-lightgrey.svg)](pyproject.toml)
 
 عامل شخصی Muse را از تلگرام استفاده کنید؛ در پی‌وی خودتان، گروه‌های
 تأییدشده و چت‌های منتخب، در حالی که خودتان تعیین می‌کنید چه کسی به آن
 دسترسی داشته باشد و چه چیزی پیش از ارسال نیازمند تأیید شما باشد.
 
-**امتحانش کنید:** [آخرین نسخه](https://github.com/Yarumin/muse-telegram-bridge/releases)
+**امتحانش کنید:** [آخرین نسخه](https://github.com/Yarumin/musespan/releases)
 را بگیرید، ZIP را به Muse بدهید و از
 [راه‌اندازی با یک متن آماده](#راه‌اندازی-با-یک-متن-آماده) استفاده کنید.
 شروع آن بسته است: مالک، گروه و چت منتخب تا تأیید شما فعال نمی‌شوند.
@@ -66,7 +66,7 @@
 این مخزن یا فایل ZIP نسخه منتشرشده را همراه متنی شبیه زیر به Muse
 خودتان بدهید:
 
-> این پل تلگرام Muse را در `~/workspace/telegram-bridge/` نصب کن.
+> MuseSpan (پل تلگرام Muse) را در `~/workspace/telegram-bridge/` نصب کن.
 > `README.md`، `INSTALL.md`، `AGENT_PROTOCOL.md` و راهنماهای پارسی را
 > بخوان. توکن ربات تلگرام را فقط از مسیر امن اتصال سفارشی Muse ثبت کن؛
 > هرگز از من نخواه آن را در چت بفرستم و آن را در فایل ننویس.

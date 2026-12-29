@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "muse-telegram-bridge"
+name = "musespan"
 version = "1.0.0"
-description = "Self-hosted Telegram bridge for Muse: owner-approved DMs, groups, selected chats, drafts, media and approvals (EN/FA)"
+description = "MuseSpan: self-hosted Telegram bridge for Muse: owner-approved DMs, groups, selected chats, drafts, media and approvals (EN/FA)"
 keywords = ["muse", "telegram", "telegram-bot", "telegram-bridge", "ai-agent", "personal-assistant", "self-hosted", "python", "long-polling", "persian"]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
@@ -26,10 +26,10 @@ authors = [{ name = "Yarumin" }]
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/Yarumin/muse-telegram-bridge"
-Repository = "https://github.com/Yarumin/muse-telegram-bridge"
-Releases = "https://github.com/Yarumin/muse-telegram-bridge/releases"
-Issues = "https://github.com/Yarumin/muse-telegram-bridge/issues"
+Homepage = "https://github.com/Yarumin/musespan"
+Repository = "https://github.com/Yarumin/musespan"
+Releases = "https://github.com/Yarumin/musespan/releases"
+Issues = "https://github.com/Yarumin/musespan/issues"
 
 [project.optional-dependencies]
 user-account = ["telethon>=1.36,<2", "python-socks[asyncio]>=2,<3"]

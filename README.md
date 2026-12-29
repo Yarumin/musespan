@@ -1,20 +1,20 @@
-# Muse Telegram Bridge
+# MuseSpan — Your Muse, across Telegram
 
-![Muse Telegram Bridge](docs/assets/social-preview.png)
+![MuseSpan — Your Muse, across Telegram](docs/assets/social-preview.png)
 
 **English** · [پارسی](README-fa.md)
 
-[![CI](https://github.com/Yarumin/muse-telegram-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/Yarumin/muse-telegram-bridge/actions/workflows/ci.yml)
+[![CI](https://github.com/Yarumin/musespan/actions/workflows/ci.yml/badge.svg)](https://github.com/Yarumin/musespan/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
-[![Release 1.0.0](https://img.shields.io/badge/release-1.0.0-brightgreen.svg)](https://github.com/Yarumin/muse-telegram-bridge/releases)
+[![Release 1.0.0](https://img.shields.io/badge/release-1.0.0-brightgreen.svg)](https://github.com/Yarumin/musespan/releases)
 [![Core: standard library only](https://img.shields.io/badge/core-stdlib%20only-lightgrey.svg)](pyproject.toml)
 
 Use your Muse personal agent from Telegram — in your own DM, approved
 groups, and selected chats — while you decide who can reach it and what
 needs your approval before it is sent.
 
-**Try it:** download the [latest release](https://github.com/Yarumin/muse-telegram-bridge/releases),
+**Try it:** download the [latest release](https://github.com/Yarumin/musespan/releases),
 give the ZIP to your Muse, and use the [one-prompt setup](#one-prompt-setup).
 It starts closed: no owner, groups, or selected chats are enabled until you
 approve them.
@@ -62,7 +62,7 @@ responsible for consent, disclosure, Telegram rules, and local law.
 
 Give this repository or the release ZIP to your Muse with a prompt like:
 
-> Install this Muse Telegram Bridge in `~/workspace/telegram-bridge/`.
+> Install MuseSpan (the Muse Telegram bridge) in `~/workspace/telegram-bridge/`.
 > Read `README.md`, `INSTALL.md`, `AGENT_PROTOCOL.md`, and the Persian
 > guides if useful. Register the Telegram bot token only through Muse's
 > secure custom-connector flow; never ask me to paste it in chat or write

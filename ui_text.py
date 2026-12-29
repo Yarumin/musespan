@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import Any
 
 
-REPOSITORY_URL = "https://github.com/Yarumin/muse-telegram-bridge"
+REPOSITORY_URL = "https://github.com/Yarumin/musespan"
 
 
 def configured_language(value: Any) -> str | None:

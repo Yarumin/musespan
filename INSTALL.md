@@ -1,4 +1,4 @@
-# Install and setup
+# Install MuseSpan
 
 Requirements: Muse environment, Python 3.10+, Unix-like runtime, and a
 Telegram bot.
