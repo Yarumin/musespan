@@ -308,6 +308,10 @@ A reaction may be the complete reply when that is the natural response,
 or accompany judgement per the decision hint; it is never a substitute
 for answering a clear affectionate or substantive bid. A failed or
 missing reaction target must never block the reply or acknowledgement.
+When the whole reply would be a single emoji, use a reaction on the
+sender's message; do not send that emoji as a standalone message
+unless the emoji itself is the content the sender asked for or a
+message is clearly more natural than a reaction in that moment.
 
 ## Multi-step and heavy owner tasks: visible status
 
