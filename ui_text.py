@@ -100,7 +100,7 @@ UI_TEXT: dict[str, dict[str, str]] = {
         "start_setup": "\n⚙️ راه‌اندازی کامل نیست.",
         "status": "📊 وضعیت",
         "help": "❓ راهنما",
-        "repo_footer": '🔗 <a href="{url}">⁦MuseSpan on GitHub⁩</a>',
+        "repo_footer": '🔗 <a href="{url}">MuseSpan on GitHub</a>',
         "selected": "💬 چت‌های منتخب",
         "groups": "👥 گروه‌ها",
         "contexts": "🗂 حافظه چت‌ها",

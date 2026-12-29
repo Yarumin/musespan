@@ -75,17 +75,21 @@ class UiLanguageUxTests(unittest.TestCase):
 
     def test_repo_link_is_footer_only_in_panel_and_help_home(self):
         link = f'<a href="{REPOSITORY_URL}">'
-        for lang, label in (("fa", "\u2066MuseSpan on GitHub\u2069"),
+        for lang, label in (("fa", "MuseSpan on GitHub"),
                             ("en", "MuseSpan on GitHub")):
             self.bridge.update_config(
                 lambda c, lang=lang: c.__setitem__("ui_language", lang))
-            self.assertTrue(self.bridge.status_text().startswith(
-                "✨ <b>MuseSpan</b>\n"))
+            panel = self.bridge.status_text()
+            self.assertTrue(panel.startswith("✨ <b>MuseSpan</b>\n"))
+            self.assertIn("<blockquote>", panel)
+            self.assertIn("</blockquote>", panel)
             for text in (self.bridge.status_text(),
                          self.bridge.help_text("home")):
                 self.assertEqual(text.count(REPOSITORY_URL), 1)
                 self.assertIn(link + label + "</a>", text)
                 self.assertTrue(text.rstrip().endswith("</a>"))
+                self.assertNotIn("\u2066", text)
+                self.assertNotIn("\u2069", text)
             # No extra glass/url button is added for the repository.
             for markup in (self.bridge.panel_markup(),
                            self.bridge.help_markup("home")):
