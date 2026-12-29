@@ -131,6 +131,12 @@ documented in [`SECURITY.md`](SECURITY.md) and
 
 ## Documentation
 
+> **For the processing agent:** before the first run, read `GUIDE.md`,
+> `HOOK_AND_CRON-fa.md`, and `AGENT_PROTOCOL.md` in full. The warm
+> processor waits with `wait-next --timeout 570` and returns to that
+> wait after each batch of messages. Before any diagnosis, check the
+> listener, queue, hook, and warm-processor logs.
+
 | Document | Contents |
 | --- | --- |
 | [`INSTALL.md`](INSTALL.md) | Installation and account setup |
