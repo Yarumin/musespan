@@ -189,7 +189,7 @@ class ButtonTests(unittest.TestCase):
         self.callback("ctl:pause")
         self.assertTrue(self.bridge.config()["paused"])
         sent = [p["text"] for m, p in self.api.calls if m == "sendMessage"]
-        self.assertTrue(any("متوقف شد" in text for text in sent), sent)
+        self.assertTrue(any("این چت فعال می‌ماند" in text for text in sent), sent)
 
     def test_not_modified_edit_is_success(self):
         class NotModifiedAPI(FakeAPI):
@@ -477,6 +477,9 @@ class ButtonTests(unittest.TestCase):
             {"reply_markup": markup})]
         self.assertIn("ctl:resume", callbacks)
         self.assertIn("ctl:off", callbacks)
+        labels = [b["text"] for b in self.buttons({"reply_markup": markup})]
+        self.assertIn("▶️ ادامه گروه/منتخب", labels)
+        self.assertIn("این چت فعال است", self.bridge.status_text())
 
         # Admin account home has no looping back-to-panel button.
         _text, markup = self.bridge._account_view("admin", actor_id=222)

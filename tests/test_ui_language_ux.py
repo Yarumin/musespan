@@ -340,8 +340,8 @@ class UiLanguageUxTests(unittest.TestCase):
 
                 for changes, suffix in (
                         ({"paused": True},
-                         "\n⏸ متوقف است." if lang == "fa"
-                         else "\n⏸ Paused."),
+                         "\n⏸ گروه‌ها و چت‌های منتخب متوقف‌اند؛ این چت فعال است." if lang == "fa"
+                         else "\n⏸ Groups and selected chats are paused; this chat stays active."),
                         ({"enabled": False},
                          "\n🔴 خاموش است." if lang == "fa"
                          else "\n🔴 Off."),

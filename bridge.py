@@ -790,8 +790,8 @@ class Bridge:
             "خاموش شدم 🔴": "Turned off 🔴",
             "ربات خاموش است 🔴": "The bot is off 🔴",
             "خاموش‌کردن لغو شد 🟢": "Turn-off cancelled 🟢",
-            "پاسخ‌گویی متوقف شد.": "Replies paused.",
-            "پاسخ‌گویی فعال شد.": "Replies resumed.",
+            "گروه‌ها و چت‌های منتخب متوقف شدند؛ این چت فعال می‌ماند.": "Groups and selected chats paused; this chat stays active.",
+            "پاسخ‌گویی گروه‌ها و چت‌های منتخب فعال شد.": "Group and selected-chat replies resumed.",
             "این حالت فعال است.": "This mode is active.",
             "ارسال مستقیم فعال است.": "Direct sending is active.",
             "ارسال مستقیم لغو شد.": "Direct sending cancelled.",
@@ -5864,7 +5864,7 @@ class Bridge:
             if not s["enabled"]:
                 headline = "🔴 Status: off"
             elif s["paused"]:
-                headline = "⏸ Status: paused"
+                headline = "⏸ Status: groups/selected paused; this chat active"
             elif s["listener_running"]:
                 headline = "🟢 Status: online"
             else:
@@ -5911,7 +5911,7 @@ class Bridge:
         if not s["enabled"]:
             headline = "🔴 وضعیت: خاموش"
         elif s["paused"]:
-            headline = "⏸ وضعیت: متوقف"
+            headline = "⏸ وضعیت: گروه/منتخب متوقف؛ این چت فعال است"
         elif s["listener_running"]:
             headline = "🟢 وضعیت: آنلاین"
         else:
@@ -9226,14 +9226,14 @@ class Bridge:
             self.audit("paused_by_owner")
             self.send_text_raw(
                 chat_id,
-                "⏸ <b>Replies paused.</b>" if en else "⏸ <b>پاسخ‌گویی متوقف شد.</b>",
+                "⏸ <b>Groups and selected chats paused; this chat stays active.</b>" if en else "⏸ <b>گروه‌ها و چت‌های منتخب متوقف شدند؛ این چت فعال می‌ماند.</b>",
                 parse_mode="HTML",
             )
             return True
         if command == "/resume":
             self.update_config(lambda cfg: cfg.__setitem__("paused", False))
             self.audit("resumed_by_owner")
-            self.send_text_raw(chat_id, "▶️ <b>Replies resumed.</b>" if en else "▶️ <b>پاسخ‌گویی فعال شد.</b>", parse_mode="HTML")
+            self.send_text_raw(chat_id, "▶️ <b>Group and selected-chat replies resumed.</b>" if en else "▶️ <b>پاسخ‌گویی گروه‌ها و چت‌های منتخب فعال شد.</b>", parse_mode="HTML")
             return True
         if command == "/mode":
             parts = text.split()
@@ -12318,12 +12318,12 @@ class Bridge:
         elif data == "ctl:pause":
             self.update_config(lambda c: c.__setitem__("paused", True))
             self.audit("paused_by_owner_button")
-            notice = "پاسخ‌گویی متوقف شد."
+            notice = "گروه‌ها و چت‌های منتخب متوقف شدند؛ این چت فعال می‌ماند."
             view = self._panel_view(notice)
         elif data == "ctl:resume":
             self.update_config(lambda c: c.__setitem__("paused", False))
             self.audit("resumed_by_owner_button")
-            notice = "پاسخ‌گویی فعال شد."
+            notice = "پاسخ‌گویی گروه‌ها و چت‌های منتخب فعال شد."
             view = self._panel_view(notice)
         elif data in ("ctl:mode:draft", "ctl:delivery:draft"):
             self.update_config(lambda c: c.__setitem__("business_delivery", "draft"))
