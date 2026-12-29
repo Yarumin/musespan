@@ -8991,8 +8991,7 @@ class Bridge:
         if record.get("sender_role") == "owner":
             record["owner_priority"] = True
             record["mode_directive"] = (
-                "OWNER FIRST when this is an instruction; ordinary "
-                "conversation remains conversation. "
+                "OWNER FIRST for instructions; ordinary chat stays chat. "
                 + record["mode_directive"])
         record["lane"] = self.lane_for_record(record)
         record["decision_hint"] = self._decision_hint(record, str(text))
